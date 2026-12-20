@@ -1,0 +1,620 @@
+/* ==========================================================================
+   FoodieHub Design System — Warm Artisan Food Delivery UI
+   Preserves all semantic class names while elevating typography, palette,
+   cards, interactive states, and responsive polish.
+   ========================================================================== */
+:root {
+    --fh-primary: #E87843;
+    --fh-primary-dark: #C95B2B;
+    --fh-primary-soft: #FDF0E8;
+    --fh-accent: #EAB308;
+    --fh-green: #6E8B65;
+    --fh-green-soft: #EEF4EC;
+    --fh-dark: #292522;
+    --fh-charcoal-2: #3A3430;
+    --fh-slate: #4B4540;
+    --fh-muted: #77716B;
+    --fh-bg: #FFF9F2;
+    --fh-bg-warm: #FAF2E8;
+    --fh-surface: #FFFFFF;
+    --fh-border: #EDE3D8;
+    --fh-veg: #2E7D32;
+    --fh-nonveg: #C62828;
+    --fh-radius: 18px;
+    --fh-radius-sm: 12px;
+    --fh-shadow: 0 10px 30px -12px rgba(41, 37, 34, 0.10);
+    --fh-shadow-hover: 0 20px 40px -14px rgba(41, 37, 34, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body.fh-body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--fh-bg);
+    color: var(--fh-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .fh-heading {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--fh-dark);
+}
+
+main { flex: 1 0 auto; }
+
+a { text-decoration: none; color: inherit; }
+
+.fh-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.text-primary { color: var(--fh-primary-dark) !important; }
+.text-muted { color: var(--fh-muted) !important; }
+
+/* ---------------- Navbar ---------------- */
+.fh-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(255, 249, 242, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--fh-border);
+    transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.fh-navbar.scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 24px -12px rgba(41, 37, 34, 0.14);
+}
+
+.fh-brand {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    color: var(--fh-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.fh-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--fh-primary), var(--fh-primary-dark));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    box-shadow: 0 6px 14px -4px rgba(201, 91, 43, 0.45);
+}
+
+.fh-nav-link {
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--fh-slate);
+    padding: 0.52rem 0.95rem !important;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.fh-nav-link:hover,
+.fh-nav-link.active {
+    color: var(--fh-primary-dark) !important;
+    background-color: var(--fh-primary-soft);
+}
+
+.fh-nav-search .form-control {
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-border);
+    color: var(--fh-dark);
+    font-size: 0.88rem;
+}
+.fh-nav-search .form-control:focus {
+    border-color: var(--fh-primary);
+    box-shadow: 0 0 0 3px rgba(232, 120, 67, 0.16);
+}
+
+/* ---------------- Buttons ---------------- */
+.fh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.48rem;
+    font-weight: 600;
+    font-size: 0.93rem;
+    padding: 0.68rem 1.35rem;
+    border-radius: var(--fh-radius-sm);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.fh-btn:focus-visible {
+    outline: 3px solid rgba(232, 120, 67, 0.35);
+    outline-offset: 2px;
+}
+
+.fh-btn-primary {
+    background: linear-gradient(135deg, var(--fh-primary), var(--fh-primary-dark));
+    color: #fff;
+    box-shadow: 0 8px 18px -6px rgba(201, 91, 43, 0.45);
+}
+.fh-btn-primary:hover {
+    background: linear-gradient(135deg, var(--fh-primary-dark), #B44D20);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(201, 91, 43, 0.55);
+}
+
+.fh-btn-dark {
+    background: var(--fh-dark);
+    color: #fff;
+}
+.fh-btn-dark:hover {
+    background: var(--fh-charcoal-2);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.fh-btn-outline {
+    background: var(--fh-surface);
+    border-color: var(--fh-border);
+    color: var(--fh-dark);
+}
+.fh-btn-outline:hover {
+    border-color: var(--fh-primary);
+    color: var(--fh-primary-dark);
+    background: var(--fh-primary-soft);
+}
+
+.fh-btn-sm {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.85rem;
+    border-radius: 10px;
+}
+
+/* ---------------- Cards ---------------- */
+.fh-card {
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-border);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow);
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.fh-food-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.fh-food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--fh-shadow-hover);
+    border-color: #E2D3C2;
+}
+
+.fh-food-img-wrap {
+    position: relative;
+    height: 215px;
+    background: var(--fh-bg-warm);
+    overflow: hidden;
+}
+.fh-food-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fh-food-card:hover .fh-food-img-wrap img {
+    transform: scale(1.07);
+}
+.fh-food-img-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(41, 37, 34, 0.26) 0%, transparent 45%);
+    pointer-events: none;
+}
+
+.fh-prep-pill {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    color: var(--fh-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.26rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Veg / Non-Veg Symbol */
+.fh-diet-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--fh-veg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    flex-shrink: 0;
+}
+.fh-diet-dot::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fh-veg);
+}
+.fh-diet-dot.nonveg { border-color: var(--fh-nonveg); }
+.fh-diet-dot.nonveg::after { background: var(--fh-nonveg); }
+
+/* Badges */
+.fh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+.fh-badge-primary { background: var(--fh-primary-soft); color: var(--fh-primary-dark); }
+.fh-badge-success { background: var(--fh-green-soft); color: #35522D; }
+.fh-badge-warning { background: #FEF3C7; color: #92400E; }
+.fh-badge-danger  { background: #FEE2E2; color: #991B1B; }
+.fh-badge-info    { background: #E0F2FE; color: #075985; }
+.fh-badge-dark    { background: var(--fh-dark); color: #fff; }
+
+/* ---------------- Hero Section ---------------- */
+.fh-hero {
+    background:
+        radial-gradient(circle at 88% 18%, rgba(232, 120, 67, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(110, 139, 101, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, #FFF9F2 0%, #FAF2E8 100%);
+    padding: 3.75rem 0 3.5rem;
+    border-bottom: 1px solid var(--fh-border);
+    position: relative;
+}
+
+.fh-hero-title {
+    font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--fh-dark);
+}
+.fh-hero-title span {
+    color: var(--fh-primary-dark);
+}
+
+.fh-hero-media {
+    position: relative;
+}
+
+.fh-hero-photo {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 26px;
+    box-shadow: 0 24px 48px -18px rgba(41, 37, 34, 0.28);
+    border: 6px solid #FFFFFF;
+}
+
+.fh-hero-float {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--fh-border);
+    border-radius: 16px;
+    padding: 0.7rem 1rem;
+    box-shadow: 0 14px 30px -10px rgba(41, 37, 34, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+.fh-hero-float.top-left { top: 20px; left: -12px; }
+.fh-hero-float.bottom-right { bottom: 20px; right: -10px; }
+
+/* ---------------- Category Cards ---------------- */
+.fh-cat-card {
+    padding: 1rem 0.85rem;
+    text-align: center;
+    cursor: pointer;
+    border-radius: var(--fh-radius);
+}
+.fh-cat-card:hover {
+    border-color: var(--fh-primary);
+    transform: translateY(-4px);
+    box-shadow: var(--fh-shadow-hover);
+}
+.fh-cat-thumb {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 0.75rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--fh-bg-warm);
+    box-shadow: 0 6px 14px rgba(41, 37, 34, 0.1);
+}
+.fh-cat-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.fh-cat-card:hover .fh-cat-thumb img {
+    transform: scale(1.08);
+}
+
+/* ---------------- Why FoodieHub Feature Cards ---------------- */
+.fh-benefit-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--fh-primary-soft);
+    color: var(--fh-primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 0.9rem;
+}
+
+/* ---------------- Wishlist Heart ---------------- */
+.fh-fav-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(237, 227, 216, 0.9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.08rem;
+    color: var(--fh-muted);
+    transition: all 0.22s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.fh-fav-btn.active,
+.fh-fav-btn:hover {
+    color: #DC2626;
+    border-color: #FECACA;
+    background: #FEF2F2;
+    transform: scale(1.08);
+}
+@keyframes heartPop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.28); }
+    100% { transform: scale(1); }
+}
+.fh-fav-btn.pop { animation: heartPop 0.35s ease; }
+
+/* ---------------- Forms & Interactive Radio Cards ---------------- */
+.form-control,
+.form-select {
+    border-color: var(--fh-border);
+    border-radius: 12px;
+    padding: 0.62rem 0.9rem;
+    color: var(--fh-dark);
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--fh-primary);
+    box-shadow: 0 0 0 3px rgba(232, 120, 67, 0.18);
+}
+
+.fh-select-card {
+    cursor: pointer;
+    border: 1.5px solid var(--fh-border);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.fh-select-card:hover {
+    border-color: var(--fh-primary);
+    background-color: #FFFDF9;
+}
+.fh-select-card:has(input:checked) {
+    border-color: var(--fh-primary-dark);
+    background-color: var(--fh-primary-soft);
+    box-shadow: 0 6px 16px -8px rgba(201, 91, 43, 0.35);
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--fh-dark);
+    border-color: var(--fh-border);
+    border-radius: 10px;
+    margin: 0 3px;
+}
+.pagination .page-item.active .page-link {
+    background-color: var(--fh-primary);
+    border-color: var(--fh-primary);
+    color: #fff;
+}
+
+/* ---------------- Order Lifecycle Stepper ---------------- */
+.fh-stepper {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    position: relative;
+}
+.fh-step {
+    text-align: center;
+    position: relative;
+    padding: 0.75rem 0.35rem;
+}
+.fh-step-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    margin: 0 auto 0.55rem;
+    background: #EAE2D9;
+    color: var(--fh-muted);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+.fh-step.done .fh-step-circle {
+    background: var(--fh-green);
+    color: #fff;
+}
+.fh-step.current .fh-step-circle {
+    background: var(--fh-primary);
+    color: #fff;
+    box-shadow: 0 0 0 6px var(--fh-primary-soft);
+}
+
+/* Stat Boxes & Grid helpers (used by standalone pages as well) */
+.fh-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+.fh-stat-box {
+    background: var(--fh-bg-warm);
+    border: 1px solid var(--fh-border);
+    border-radius: 14px;
+    padding: 1rem;
+}
+.fh-stat-box small {
+    display: block;
+    color: var(--fh-muted);
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
+}
+.fh-muted { color: var(--fh-muted); }
+
+/* ---------------- Admin Layout ---------------- */
+.fh-admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+.fh-admin-sidebar {
+    width: 265px;
+    background: var(--fh-dark);
+    color: #F5EFE8;
+    flex-shrink: 0;
+    padding: 1.65rem 1.1rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.fh-admin-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    color: #D6CFC7;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    transition: all 0.2s ease;
+}
+.fh-admin-link:hover,
+.fh-admin-link.active {
+    background: rgba(232, 120, 67, 0.22);
+    color: #FFFFFF;
+}
+.fh-admin-link.active {
+    border-left: 3px solid var(--fh-primary);
+}
+.fh-admin-main {
+    flex: 1;
+    background: #FBF7F2;
+    padding: 2rem;
+    overflow-x: auto;
+}
+.fh-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* ---------------- Toast Notification ---------------- */
+#fh-toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.fh-toast {
+    background: var(--fh-dark);
+    color: #fff;
+    padding: 0.9rem 1.3rem;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    box-shadow: 0 14px 28px rgba(41, 37, 34, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    animation: fadeInUp 0.25s ease;
+}
+.fh-toast.error { background: #B91C1C; }
+.fh-toast.success { background: #2E6F40; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- Footer ---------------- */
+.fh-footer {
+    background: var(--fh-dark);
+    color: #D6CFC7;
+    padding: 3.5rem 0 1.75rem;
+    margin-top: 4.5rem;
+}
+.fh-footer a {
+    color: #CFC7BE;
+    transition: color 0.2s ease;
+}
+.fh-footer a:hover { color: #FFFFFF; }
+
+@media (max-width: 991px) {
+    .fh-hero { padding: 2.5rem 0; }
+    .fh-hero-float { display: none; }
+}
+
+@media (max-width: 768px) {
+    .fh-stepper { grid-template-columns: 1fr; text-align: left; }
+    .fh-step { display: flex; align-items: center; gap: 0.85rem; }
+    .fh-step-circle { margin: 0; flex-shrink: 0; }
+    .fh-admin-shell { flex-direction: column; }
+    .fh-admin-sidebar { width: 100%; }
+    .fh-admin-main { padding: 1.25rem; }
+}

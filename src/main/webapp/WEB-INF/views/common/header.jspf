@@ -1,0 +1,119 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<c:set var="currentUri" value="${pageContext.request.requestURI}"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${pageTitle != null ? pageTitle : 'FoodieHub - Smart Food Ordering'}"/></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+</head>
+<body class="fh-body">
+
+<nav class="navbar navbar-expand-lg fh-navbar py-2">
+    <div class="container">
+        <a class="fh-brand" href="${pageContext.request.contextPath}/home">
+            <span class="fh-brand-icon"><i class="bi bi-fire"></i></span>
+            <span>FoodieHub</span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#fhNav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="fhNav">
+            <ul class="navbar-nav me-auto ms-lg-4 gap-1 my-2 my-lg-0">
+                <li class="nav-item">
+                    <a class="fh-nav-link nav-link ${currentUri.endsWith('/home.jsp') || currentUri.endsWith('/index.jsp') ? 'active' : ''}"
+                       href="${pageContext.request.contextPath}/home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="fh-nav-link nav-link ${currentUri.endsWith('/menu.jsp') || currentUri.endsWith('/food-detail.jsp') ? 'active' : ''}"
+                       href="${pageContext.request.contextPath}/menu">Menu</a>
+                </li>
+                <c:if test="${not empty sessionScope.sessionCustomer}">
+                    <li class="nav-item">
+                        <a class="fh-nav-link nav-link ${currentUri.endsWith('/orders.jsp') || currentUri.endsWith('/order-track.jsp') ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/orders">My Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="fh-nav-link nav-link ${currentUri.endsWith('/favorites.jsp') ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/favorites">Wishlist</a>
+                    </li>
+                </c:if>
+            </ul>
+
+            <form class="d-flex fh-nav-search me-lg-3 my-2 my-lg-0" action="${pageContext.request.contextPath}/menu" method="get">
+                <div class="input-group input-group-sm">
+                    <input type="search" name="q" class="form-control rounded-start-pill px-3"
+                           placeholder="Search pizza, biryani, burgers..." value="<c:out value='${param.q}'/>">
+                    <button class="btn fh-btn-dark rounded-end-pill px-3" type="submit" aria-label="Search menu">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="d-flex align-items-center gap-2 pb-2 pb-lg-0">
+                <a href="${pageContext.request.contextPath}/cart" class="fh-btn fh-btn-outline fh-btn-sm position-relative">
+                    <i class="bi bi-bag-heart-fill text-primary"></i>
+                    <span>Cart</span>
+                    <span id="fh-cart-badge"
+                          class="badge rounded-pill text-bg-danger ms-1"
+                          style="display: ${cartItemCount > 0 ? 'inline-flex' : 'none'};">
+                        <c:out value="${cartItemCount != null ? cartItemCount : 0}"/>
+                    </span>
+                </a>
+
+                <c:choose>
+                    <c:when test="${not empty sessionScope.sessionCustomer}">
+                        <div class="dropdown">
+                            <button class="fh-btn fh-btn-dark fh-btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i>
+                                <span><c:out value="${sessionScope.sessionCustomer.fullName}"/></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2 mt-2">
+                                <li><a class="dropdown-item rounded-3 py-2" href="${pageContext.request.contextPath}/profile"><i class="bi bi-person me-2 text-primary"></i>Profile &amp; Addresses</a></li>
+                                <li><a class="dropdown-item rounded-3 py-2" href="${pageContext.request.contextPath}/orders"><i class="bi bi-receipt me-2 text-primary"></i>Order History</a></li>
+                                <li><a class="dropdown-item rounded-3 py-2" href="${pageContext.request.contextPath}/favorites"><i class="bi bi-heart me-2 text-danger"></i>Wishlist</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item rounded-3 py-2 text-danger" href="${pageContext.request.contextPath}/logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </c:when>
+                    <c:otherwise>
+                        <a href="${pageContext.request.contextPath}/login" class="fh-btn fh-btn-outline fh-btn-sm">Login</a>
+                        <a href="${pageContext.request.contextPath}/register" class="fh-btn fh-btn-primary fh-btn-sm">Sign Up</a>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="container mt-3">
+        <c:if test="${not empty sessionScope.flashSuccess}">
+            <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm d-flex align-items-center" role="alert">
+                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                <div><c:out value="${sessionScope.flashSuccess}"/></div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <c:remove var="flashSuccess" scope="session"/>
+        </c:if>
+        <c:if test="${not empty sessionScope.flashError}">
+            <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm d-flex align-items-center" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                <div><c:out value="${sessionScope.flashError}"/></div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <c:remove var="flashError" scope="session"/>
+        </c:if>
+        <c:if test="${not empty error}">
+            <div class="alert alert-danger rounded-4 border-0 shadow-sm"><c:out value="${error}"/></div>
+        </c:if>
+    </div>

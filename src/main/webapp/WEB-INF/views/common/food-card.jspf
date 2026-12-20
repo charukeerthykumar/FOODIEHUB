@@ -1,0 +1,96 @@
+<c:choose>
+    <c:when test="${dish.imageUrl.startsWith('assets/uploads/') || dish.imageUrl.startsWith('assets/images/foods/')}">
+        <c:set var="resolvedDishImg" value="${dish.imageUrl}"/>
+    </c:when>
+    <c:otherwise>
+        <c:set var="resolvedDishImg" value="assets/images/foods/${dish.slug}.jpg"/>
+    </c:otherwise>
+</c:choose>
+<div class="col-md-6 col-lg-4">
+    <div class="fh-card fh-food-card">
+        <div class="fh-food-img-wrap">
+            <a href="${pageContext.request.contextPath}/food?id=${dish.id}">
+                <img src="${pageContext.request.contextPath}/${resolvedDishImg}"
+                     onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/${dish.imageUrl}';"
+                     alt="<c:out value='${dish.name}'/>" loading="lazy">
+                <div class="fh-food-img-gradient"></div>
+            </a>
+            <c:if test="${dish.bestseller}">
+                <span class="fh-badge fh-badge-dark position-absolute top-0 start-0 m-2 shadow-sm">
+                    <i class="bi bi-fire text-warning"></i> Bestseller
+                </span>
+            </c:if>
+            <c:if test="${dish.discountPercentage > 0 && dish.available}">
+                <span class="fh-badge fh-badge-warning position-absolute top-0 ${dish.bestseller ? 'start-0 mt-5 ms-2' : 'start-0 m-2'} shadow-sm">
+                    ${dish.discountPercentage}% OFF
+                </span>
+            </c:if>
+            <c:choose>
+                <c:when test="${!dish.available}">
+                    <span class="fh-badge fh-badge-danger position-absolute bottom-0 start-0 m-2">Out of Stock</span>
+                </c:when>
+                <c:otherwise>
+                    <span class="fh-prep-pill">
+                        <i class="bi bi-clock text-primary me-1"></i>${dish.prepTimeMins} mins
+                    </span>
+                </c:otherwise>
+            </c:choose>
+            <button type="button"
+                    class="fh-fav-btn ${dish.favorited ? 'active' : ''}"
+                    data-food-id="${dish.id}"
+                    data-url="${pageContext.request.contextPath}/favorites"
+                    title="Toggle Wishlist"
+                    aria-label="Toggle Wishlist">
+                <c:choose>
+                    <c:when test="${dish.favorited}">&#10084;</c:when>
+                    <c:otherwise>&#9825;</c:otherwise>
+                </c:choose>
+            </button>
+        </div>
+        <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fh-diet-dot ${dish.veg ? '' : 'nonveg'}" title="${dish.veg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+                    <small class="text-muted fw-semibold"><c:out value="${dish.categoryName}"/></small>
+                </div>
+                <span class="fh-badge fh-badge-success">
+                    &#9733; <fmt:formatNumber value="${dish.ratingAvg}" minFractionDigits="1" maxFractionDigits="1"/>
+                </span>
+            </div>
+            <h5 class="fw-bold mb-1">
+                <a href="${pageContext.request.contextPath}/food?id=${dish.id}" class="text-dark">
+                    <c:out value="${dish.name}"/>
+                </a>
+            </h5>
+            <p class="text-muted small mb-3 flex-grow-1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                <c:out value="${dish.description}"/>
+            </p>
+            <div class="d-flex align-items-center justify-content-between pt-3 border-top" style="border-color: var(--fh-border) !important;">
+                <div>
+                    <span class="fs-5 fw-bold text-dark">Rs. <fmt:formatNumber value="${dish.price}" maxFractionDigits="0"/></span>
+                    <c:if test="${dish.originalPrice != null && dish.originalPrice > dish.price}">
+                        <small class="text-muted text-decoration-line-through ms-1">
+                            Rs. <fmt:formatNumber value="${dish.originalPrice}" maxFractionDigits="0"/>
+                        </small>
+                    </c:if>
+                </div>
+                <c:choose>
+                    <c:when test="${dish.available}">
+                        <form class="fh-ajax-cart-form" action="${pageContext.request.contextPath}/cart" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="foodId" value="${dish.id}">
+                            <input type="hidden" name="quantity" value="1">
+                            <input type="hidden" name="source" value="menu">
+                            <button type="submit" class="fh-btn fh-btn-primary fh-btn-sm">
+                                <i class="bi bi-bag-plus"></i> Add
+                            </button>
+                        </form>
+                    </c:when>
+                    <c:otherwise>
+                        <button type="button" class="fh-btn fh-btn-outline fh-btn-sm" disabled>Unavailable</button>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </div>
+    </div>
+</div>

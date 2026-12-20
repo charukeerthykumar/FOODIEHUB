@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <linearGradient id="bgBurger" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5E9"/>
+      <stop offset="100%" stop-color="#FDE3C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bgBurger)"/>
+  <ellipse cx="200" cy="222" rx="108" ry="18" fill="#5C2D12" opacity="0.14"/>
+  <!-- Bottom Bun -->
+  <path d="M115 186 Q200 212 285 186 L282 204 Q200 226 118 204 Z" fill="#D9822B"/>
+  <!-- Patty -->
+  <rect x="108" y="160" width="184" height="28" rx="14" fill="#5A2A18"/>
+  <!-- Melted Cheese -->
+  <path d="M112 156 L288 156 L276 174 L250 162 L222 178 L192 162 L160 176 L132 162 Z" fill="#F6C23E"/>
+  <!-- Lettuce -->
+  <path d="M106 148 Q125 135 145 148 Q165 135 185 148 Q205 135 225 148 Q245 135 265 148 Q285 135 296 148 L292 158 L108 158 Z" fill="#38A169"/>
+  <!-- Tomato -->
+  <rect x="122" y="132" width="156" height="12" rx="6" fill="#E53E3E"/>
+  <!-- Top Brioche Bun -->
+  <path d="M114 132 C114 68, 286 68, 286 132 Z" fill="#E69538"/>
+  <path d="M134 95 Q175 74 225 82" stroke="#F8C27A" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <!-- Sesame seeds -->
+  <ellipse cx="165" cy="96" rx="4" ry="2.2" transform="rotate(-15 165 96)" fill="#FFF8E7"/>
+  <ellipse cx="205" cy="88" rx="4" ry="2.2" transform="rotate(10 205 88)" fill="#FFF8E7"/>
+  <ellipse cx="238" cy="98" rx="4" ry="2.2" transform="rotate(20 238 98)" fill="#FFF8E7"/>
+  <ellipse cx="185" cy="112" rx="4" ry="2.2" transform="rotate(-10 185 112)" fill="#FFF8E7"/>
+  <ellipse cx="222" cy="114" rx="4" ry="2.2" transform="rotate(12 222 114)" fill="#FFF8E7"/>
+</svg>

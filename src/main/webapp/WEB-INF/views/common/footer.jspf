@@ -1,0 +1,56 @@
+</main>
+
+<footer class="fh-footer">
+    <div class="container">
+        <div class="row g-4 justify-content-between">
+            <div class="col-lg-4">
+                <div class="fh-brand text-white mb-3">
+                    <span class="fh-brand-icon"><i class="bi bi-fire"></i></span>
+                    <span>FoodieHub</span>
+                </div>
+                <p class="small mb-3" style="color:#BFB6AD;max-width:340px;">
+                    Handcrafted artisan pizzas, slow-simmered Indian classics, smash burgers, and warm desserts prepared fresh and delivered to your doorstep.
+                </p>
+                <div class="d-flex gap-2">
+                    <span class="fh-badge" style="background:rgba(255,255,255,0.08);color:#F5EFE8;"><i class="bi bi-clock"></i> Freshly Made</span>
+                    <span class="fh-badge" style="background:rgba(255,255,255,0.08);color:#F5EFE8;"><i class="bi bi-shield-check"></i> Secure Checkout</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h6 class="text-white fw-bold mb-3">Explore</h6>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a href="${pageContext.request.contextPath}/home">Home</a></li>
+                    <li><a href="${pageContext.request.contextPath}/menu">Full Menu</a></li>
+                    <li><a href="${pageContext.request.contextPath}/orders">Track Orders</a></li>
+                    <li><a href="${pageContext.request.contextPath}/favorites">Wishlist</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <h6 class="text-white fw-bold mb-3">Account &amp; Ordering</h6>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a href="${pageContext.request.contextPath}/cart">Shopping Cart</a></li>
+                    <li><a href="${pageContext.request.contextPath}/profile">Profile &amp; Addresses</a></li>
+                    <li><a href="${pageContext.request.contextPath}/login">Customer Sign In</a></li>
+                    <li><a href="${pageContext.request.contextPath}/register">Create Account</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-2">
+                <h6 class="text-white fw-bold mb-3">Restaurant Portal</h6>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a href="${pageContext.request.contextPath}/admin/login"><i class="bi bi-shield-lock me-1"></i>Admin Login</a></li>
+                    <li><a href="${pageContext.request.contextPath}/admin/dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center small" style="color:#A69D94;">
+            <span>&copy; 2026 FoodieHub &mdash; Smart Food Ordering &amp; Restaurant Management Platform.</span>
+            <span>Java Servlets &bull; JSP &bull; JDBC &bull; MySQL</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
+</body>
+</html>

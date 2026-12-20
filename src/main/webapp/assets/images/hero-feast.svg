@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440">
+  <defs>
+    <linearGradient id="heroCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <circle cx="280" cy="220" r="195" fill="url(#heroCard)"/>
+  <circle cx="280" cy="220" r="158" fill="#FFFFFF" opacity="0.9"/>
+  <!-- Main Gourmet Plate -->
+  <circle cx="280" cy="220" r="134" fill="#FFF7ED" stroke="#FED7AA" stroke-width="4"/>
+  <!-- Artisan Pizza Half & Burger/Bowl Feast -->
+  <circle cx="280" cy="220" r="102" fill="#E69A4C"/>
+  <circle cx="280" cy="220" r="86" fill="#D9381E"/>
+  <circle cx="280" cy="220" r="76" fill="#FCE09B"/>
+  <circle cx="246" cy="190" r="16" fill="#FFFDF5"/>
+  <circle cx="312" cy="194" r="15" fill="#FFFDF5"/>
+  <circle cx="252" cy="252" r="15" fill="#FFFDF5"/>
+  <circle cx="308" cy="248" r="16" fill="#FFFDF5"/>
+  <circle cx="280" cy="220" r="13" fill="#D9381E"/>
+  <circle cx="240" cy="225" r="11" fill="#D9381E"/>
+  <circle cx="320" cy="225" r="11" fill="#D9381E"/>
+  <ellipse cx="246" cy="190" rx="9" ry="5" transform="rotate(-25 246 190)" fill="#2F855A"/>
+  <ellipse cx="308" cy="248" rx="9" ry="5" transform="rotate(20 308 248)" fill="#2F855A"/>
+  <!-- Floating Delivery Card -->
+  <g transform="translate(24, 52)">
+    <rect width="168" height="64" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <circle cx="30" cy="32" r="16" fill="#DCFCE7"/>
+    <path d="M23 32 L28 37 L38 27" stroke="#16A34A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="56" y="27" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#111827">Fresh &amp; Hot</text>
+    <text x="56" y="45" font-family="system-ui,sans-serif" font-size="11" fill="#6B7280">Avg 22 mins</text>
+  </g>
+  <!-- Floating Rating Badge -->
+  <g transform="translate(362, 322)">
+    <rect width="170" height="64" rx="16" fill="#111827"/>
+    <text x="20" y="28" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#FBBF24">&#9733; 4.9 / 5.0</text>
+    <text x="20" y="47" font-family="system-ui,sans-serif" font-size="11" fill="#D1D5DB">12,000+ Happy Orders</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <linearGradient id="bgInd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2EA"/>
+      <stop offset="100%" stop-color="#FCD5BE"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bgInd)"/>
+  <ellipse cx="200" cy="212" rx="110" ry="22" fill="#7C2D12" opacity="0.16"/>
+  <!-- Copper Handi Bowl -->
+  <path d="M105 140 C105 205, 295 205, 295 140 Z" fill="#C05621"/>
+  <ellipse cx="200" cy="140" rx="95" ry="26" fill="#9C4221"/>
+  <!-- Rich Saffron Rice & Curry -->
+  <ellipse cx="200" cy="138" rx="84" ry="22" fill="#F6AD55"/>
+  <ellipse cx="185" cy="136" rx="52" ry="14" fill="#FBD38D"/>
+  <circle cx="225" cy="138" r="10" fill="#DD6B20"/>
+  <circle cx="170" cy="142" r="9" fill="#C53030"/>
+  <circle cx="205" cy="130" r="8" fill="#FFFDF7"/>
+  <!-- Mint leaves & spice garnish -->
+  <ellipse cx="200" cy="126" rx="10" ry="5" transform="rotate(-20 200 126)" fill="#2F855A"/>
+  <ellipse cx="212" cy="128" rx="9" ry="4.5" transform="rotate(25 212 128)" fill="#38A169"/>
+  <!-- Steam wisps -->
+  <path d="M170 96 Q160 80 172 66" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <path d="M200 90 Q190 72 204 56" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <path d="M230 96 Q220 80 232 66" stroke="#DD6B20" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <!-- Side Naan -->
+  <path d="M262 178 Q326 168 336 200 Q305 224 252 206 Z" fill="#F3C37A"/>
+  <circle cx="288" cy="194" r="4" fill="#B7791F" opacity="0.5"/>
+  <circle cx="308" cy="198" r="5" fill="#B7791F" opacity="0.45"/>
+</svg>

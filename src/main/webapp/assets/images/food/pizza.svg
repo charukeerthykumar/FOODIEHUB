@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <linearGradient id="bgPizza" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF3E6"/>
+      <stop offset="100%" stop-color="#FFE0C2"/>
+    </linearGradient>
+    <radialGradient id="crust" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#E69A4C"/>
+      <stop offset="100%" stop-color="#C86D28"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bgPizza)"/>
+  <circle cx="200" cy="145" r="102" fill="#D97724" opacity="0.16"/>
+  <circle cx="200" cy="140" r="95" fill="url(#crust)"/>
+  <circle cx="200" cy="140" r="80" fill="#D9381E"/>
+  <circle cx="200" cy="140" r="72" fill="#FCE09B"/>
+  <!-- Mozzarella & Basil -->
+  <circle cx="165" cy="112" r="16" fill="#FFFDF5"/>
+  <circle cx="232" cy="115" r="15" fill="#FFFDF5"/>
+  <circle cx="205" cy="168" r="17" fill="#FFFDF5"/>
+  <circle cx="158" cy="158" r="14" fill="#FFFDF5"/>
+  <circle cx="242" cy="156" r="13" fill="#FFFDF5"/>
+  <!-- Pepperoni / Tomato slices -->
+  <circle cx="195" cy="105" r="11" fill="#D9381E"/>
+  <circle cx="180" cy="140" r="11" fill="#D9381E"/>
+  <circle cx="222" cy="142" r="11" fill="#D9381E"/>
+  <circle cx="176" cy="176" r="10" fill="#D9381E"/>
+  <circle cx="225" cy="178" r="10" fill="#D9381E"/>
+  <!-- Basil leaves -->
+  <ellipse cx="166" cy="112" rx="9" ry="5" transform="rotate(-25 166 112)" fill="#2F855A"/>
+  <ellipse cx="232" cy="115" rx="9" ry="5" transform="rotate(20 232 115)" fill="#2F855A"/>
+  <ellipse cx="205" cy="168" rx="9" ry="5" transform="rotate(-15 205 168)" fill="#2F855A"/>
+  <!-- Slice lines -->
+  <g stroke="#E69A4C" stroke-width="2" opacity="0.5">
+    <line x1="200" y1="60" x2="200" y2="220"/>
+    <line x1="120" y1="140" x2="280" y2="140"/>
+    <line x1="143" y1="83" x2="257" y2="197"/>
+    <line x1="257" y1="83" x2="143" y2="197"/>
+  </g>
+</svg>
