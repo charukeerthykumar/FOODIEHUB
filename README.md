@@ -324,5 +324,3 @@ FoodieHub does not connect to a live third-party payment gateway and does not pr
 ## Author
 
 Charukeerthy Kumar
-#   F O O D I E H U B  
- 
