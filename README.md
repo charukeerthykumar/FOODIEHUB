@@ -50,7 +50,7 @@ FoodieHub provides two integrated interfaces backed by a normalized 12-table MyS
 - Web Layer: Java Servlets 4.0 (`javax.servlet.*`, `javax.servlet.http.*`), Servlet Filters, `ServletContextListener`
 - View Layer: JavaServer Pages (JSP 2.3), JSTL 1.2, HTML5, CSS3, JavaScript, Bootstrap 5.3, Bootstrap Icons, Chart.js 4.4
 - Data Access: JDBC with `PreparedStatement` and atomic transactions
-- Database: MySQL 8.0+ (`foodiehub` schema)
+- Database: MySQL 8.4 (`foodiehub` schema)
 - Security: jBCrypt 0.4 password hashing, HMAC-SHA256 signed Remember-Me cookies, HTML escaping (`EscapeUtil`), session-based auth and role filters
 - JSON Serialization: Gson 2.10.1
 - Build & Testing: Apache Maven 3.x (WAR packaging), JUnit 5 (`junit-jupiter` 5.10.2)
@@ -60,9 +60,9 @@ FoodieHub provides two integrated interfaces backed by a normalized 12-table MyS
 
 - Java Development Kit (JDK) 17
 - Apache Maven 3.8+
-- MySQL Server 8.0+ (and MySQL Workbench or MySQL CLI)
+- MySQL Server 8.4 (and MySQL Workbench or MySQL CLI)
 - Apache Tomcat 9.0.x (Tomcat 9 is required because the project uses `javax.servlet.*`)
-- Eclipse IDE for Enterprise Java and Web Developers (optional) or Visual Studio Code
+- Visual Studio Code (recommended)
 - Modern web browser (Chrome, Edge, or Firefox)
 
 Verify Java and Maven in a terminal before building:
@@ -207,45 +207,55 @@ Do not commit `src/main/resources/db.properties` with real credentials to versio
 
 ## Installation and Setup
 
-1. Ensure JDK 17, Apache Maven, MySQL Server, and Apache Tomcat 9 are installed.
+1. Ensure JDK 17, Apache Maven, MySQL Server 8.4, and Apache Tomcat 9 are installed.
 2. Import `database/foodiehub.sql` into MySQL.
 3. Create `src/main/resources/db.properties` from `src/main/resources/db.properties.example` with your MySQL username and password.
 4. Build the WAR package using Maven from the `FoodieHub` folder (where `pom.xml` is located).
 
 ## Running the Project
 
-### Method 1: Using Maven and Apache Tomcat 9
+### Using VS Code, Maven, and Apache Tomcat 9 (Windows)
 
-1. Open Command Prompt or PowerShell inside the `FoodieHub` directory:
+1. Open the `FoodieHub` project folder in Visual Studio Code.
+2. Make sure the MySQL 8.4 Windows service (`MySQL84`) is running.
+3. Confirm `src/main/resources/db.properties` contains your local database settings. The local file is git-ignored and must not be committed.
 
-```powershell
-mvn clean test package
-```
+   Example connection settings (replace the username and password with your own local credentials):
 
-2. Verify the packaged WAR file is generated at `target/FoodieHub.war`.
-3. Copy `target/FoodieHub.war` into `<TOMCAT_9_HOME>\webapps\FoodieHub.war`.
-4. Start Apache Tomcat 9:
+   ```properties
+   db.driver=com.mysql.cj.jdbc.Driver
+   db.url=jdbc:mysql://localhost:3306/foodiehub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
+   db.username=YOUR_MYSQL_USERNAME
+   db.password=YOUR_MYSQL_PASSWORD
+   ```
 
-```powershell
-& "<TOMCAT_9_HOME>\bin\startup.bat"
-```
+4. Open the VS Code PowerShell terminal in the project root and build the WAR:
 
-5. Open `http://localhost:8080/FoodieHub/` in your browser.
-6. Stop Tomcat when finished:
+   ```powershell
+   mvn clean test package
+   ```
 
-```powershell
-& "<TOMCAT_9_HOME>\bin\shutdown.bat"
-```
+5. Verify that `target/FoodieHub.war` was generated.
+6. Start Tomcat (adjust the path if Tomcat is installed elsewhere):
 
-### Method 2: Using Eclipse IDE with Tomcat 9
+   ```powershell
+   & "C:\Development\Tools\apache-tomcat-9.0.124\bin\startup.bat"
+   ```
 
-1. Open Eclipse IDE for Enterprise Java and Web Developers.
-2. Select File -> Import -> Maven -> Existing Maven Projects.
-3. Choose the `FoodieHub` folder containing `pom.xml` and finish the import.
-4. Right-click the project -> Maven -> Update Project.
-5. Verify JDK 17 is configured in Window -> Preferences -> Java -> Installed JREs.
-6. In the Servers view, configure an Apache Tomcat v9.0 Server runtime using JDK 17.
-7. Right-click the project -> Run As -> Run on Server -> choose Tomcat v9.0 Server.
+7. Deploy the WAR to Tomcat:
+
+   ```powershell
+   Copy-Item ".\target\FoodieHub.war" "C:\Development\Tools\apache-tomcat-9.0.124\webapps\FoodieHub.war" -Force
+   ```
+
+   For a clean redeployment, stop Tomcat first, remove the old `webapps\FoodieHub` expanded application folder and old `webapps\FoodieHub.war`, copy the new WAR, and start Tomcat again. Do not delete the MySQL database.
+
+8. Open `http://localhost:8080/FoodieHub/` in your browser.
+9. Stop Tomcat when finished:
+
+   ```powershell
+   & "C:\Development\Tools\apache-tomcat-9.0.124\bin\shutdown.bat"
+   ```
 
 ## Application URLs
 
