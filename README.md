@@ -198,7 +198,7 @@ Database connection settings are read by `com.foodiehub.util.DBConnection` from 
 
 ```properties
 db.driver=com.mysql.cj.jdbc.Driver
-db.url=jdbc:mysql://localhost:3306/foodiehub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
+db.url=jdbc:mysql://localhost:3307/foodiehub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
 db.username=YOUR_MYSQL_USERNAME
 db.password=YOUR_MYSQL_PASSWORD
 ```

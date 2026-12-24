@@ -1,0 +1,17 @@
+﻿# Maven build output
+target/
+
+# Local database credentials
+src/main/resources/db.properties
+
+# IDE files
+.vscode/
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+
+# Local Java modernization tooling
+.github/modernize/
