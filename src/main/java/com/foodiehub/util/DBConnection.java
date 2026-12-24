@@ -39,7 +39,7 @@ public final class DBConnection {
 
         driverClass = getSetting(props, "FOODIEHUB_DB_DRIVER", "db.driver", "com.mysql.cj.jdbc.Driver");
         jdbcUrl = getSetting(props, "FOODIEHUB_DB_URL", "db.url",
-                "jdbc:mysql://localhost:3307/foodiehub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
+                "jdbc:mysql://localhost:3306/foodiehub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
         username = getSetting(props, "FOODIEHUB_DB_USER", "db.username", "root");
         password = getSetting(props, "FOODIEHUB_DB_PASSWORD", "db.password", "");
 
