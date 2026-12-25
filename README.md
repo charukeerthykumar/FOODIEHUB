@@ -2,6 +2,13 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Servlets](https://img.shields.io/badge/Servlets-4.0-blue)
+![JSP](https://img.shields.io/badge/JSP-2.3-orange)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-blue)
+![Maven](https://img.shields.io/badge/Maven-3.x-red)
+![Tomcat](https://img.shields.io/badge/Apache_Tomcat-9-yellow)
+
 # 🍔 FoodieHub
 
 ### Smart Food Ordering and Restaurant Management Platform
