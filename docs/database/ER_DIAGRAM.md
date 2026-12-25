@@ -204,37 +204,27 @@ erDiagram
 - `addresses` and `food_items` can be set to `NULL` in related order records when their referenced records are deleted, according to the database foreign-key rules.
 - `coupons` is an independent table. Coupon codes stored in carts and orders are not foreign-key relationships.
 - `admins` and `coupons` have no foreign-key relationships with the other tables in this schema.
-
 ## Key Legend
 
 ### Column Constraints
 
-| Marker | Meaning |
-|---|---|
-| PK | Primary Key — uniquely identifies each record. |
-| FK | Foreign Key — references a key in another table. |
-| UK | Unique Key — prevents duplicate values. |
+- **PK** – Primary Key: uniquely identifies each record.
+- **FK** – Foreign Key: references a key in another table.
+- **UK** – Unique Key: prevents duplicate values.
 
 ### Relationship Cardinality
 
-| Mermaid notation | Meaning |
-|---|---|
-| `||` | Exactly one |
-| `o|` | Zero or one |
-| `|{` | One or many |
-| `o{` | Zero or many |
+- `||` – Exactly one
+- `o|` – Zero or one
+- `|{` – One or many
+- `o{` – Zero or many
 
 ### Relationship Examples
 
-| Mermaid relationship | Interpretation |
-|---|---|
-| `A ||--|| B` | One-to-one |
-| `A ||--o| B` | One-to-zero-or-one |
-| `A ||--|{ B` | One-to-one-or-many |
-| `A ||--o{ B` | One-to-zero-or-many |
-| `A o|--o{ B` | Zero-or-one to zero-or-many |
+- `A ||--|| B` – One-to-one
+- `A ||--o| B` – One-to-zero-or-one
+- `A ||--|{ B` – One-to-one-or-many
+- `A ||--o{ B` – One-to-zero-or-many
+- `A o|--o{ B` – Zero-or-one to zero-or-many
 
-**Notation:** `o` means zero, `|` means one, and `{` means many. These symbols describe the minimum and maximum number of related records at each end of a relationship.
----
-
-**Note:** This ER diagram represents the FoodieHub V1 database design. Refer to [`DATABASE_SCHEMA.md`](DATABASE_SCHEMA.md) and [`foodiehub.sql`](../../database/foodiehub.sql) for the detailed schema and SQL definitions.
+**Notation:** `o` means zero, `|` means one, and `{` means many. The symbols at both ends describe the minimum and maximum number of related records.
