@@ -1,17 +1,18 @@
 # FoodieHub Database Schema
 
-## 1. Overview
-
-FoodieHub uses a relational MySQL database named `foodiehub` to store customer information, food items, shopping carts, orders, payments, coupons, and reviews.
+## Database Overview
 
 | Property | Details |
 |---|---|
-| Database | `foodiehub` |
-| Database Engine | InnoDB |
+| Database Name | `foodiehub` |
+| DBMS | MySQL 8.4 |
+| Storage Engine | InnoDB |
 | Character Set | `utf8mb4` |
-| Collation | `utf8mb4_unicode_ci` |
-| Total Tables | 12 |
-| SQL Source | `database/foodiehub.sql` |
+| Tables | 12 |
+| Primary Key | Auto-increment integer IDs |
+| Relationships | Foreign keys |
+
+All database tables use the InnoDB storage engine to support transactions, foreign key constraints, and data integrity.
 
 ---
 
