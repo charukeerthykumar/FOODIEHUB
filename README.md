@@ -116,57 +116,41 @@ Administrators can access a role-protected dashboard to monitor restaurant stati
 - Customer order counts and spending information.
 - Customer review moderation and dish rating recalculation.
 
-## 💻 Technology Stack
-
-### Backend
-
-| Technology | Purpose |
-|---|---|
-| Java 17 | Backend programming language |
-| Java Servlets 4.0 | Request handling and application controllers |
-| Servlet Filters | Authentication, authorization, and request filtering |
-| JDBC | Database connectivity and operations |
+## 🛠️ Technology Stack
 
 ### Frontend
 
-| Technology | Purpose |
-|---|---|
-| JSP 2.3 | Dynamic web pages |
-| JSTL 1.2 | JSP presentation logic |
-| HTML5 | Page structure |
-| CSS3 | Styling |
-| JavaScript | Client-side interactions |
-| Bootstrap 5.3 | Responsive UI components |
-| Bootstrap Icons | Interface icons |
-| Chart.js 4.4 | Dashboard analytics |
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![JSP](https://img.shields.io/badge/JSP-007396?style=for-the-badge&logo=java&logoColor=white)
+![JSTL](https://img.shields.io/badge/JSTL-4479A1?style=for-the-badge&logo=java&logoColor=white)
+
+### Backend
+
+![Java 17](https://img.shields.io/badge/Java_17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Servlets](https://img.shields.io/badge/Java_Servlets-5382A1?style=for-the-badge&logo=java&logoColor=white)
+![JDBC](https://img.shields.io/badge/JDBC-007396?style=for-the-badge&logo=java&logoColor=white)
 
 ### Database
 
-| Technology | Purpose |
-|---|---|
-| MySQL 8.4 | Relational database |
-| InnoDB | Database storage engine |
-| MySQL Connector/J | Java-MySQL connectivity |
+![MySQL 8.4](https://img.shields.io/badge/MySQL_8.4-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![InnoDB](https://img.shields.io/badge/InnoDB-00546B?style=for-the-badge&logo=mysql&logoColor=white)
 
-### Security
+### Build & Dependency Management
 
-- jBCrypt 0.4 password hashing.
-- HMAC-SHA256 signed Remember-Me cookies.
-- JDBC PreparedStatements.
-- Server-side input validation.
-- HTML output escaping.
-- Session-based authentication.
-- Role-based authorization filters.
+![Maven](https://img.shields.io/badge/Apache_Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 
-### Build, Testing and Deployment
+### Server & Deployment
 
-| Technology | Purpose |
-|---|---|
-| Apache Maven 3.x | Dependency management and build automation |
-| JUnit 5 | Unit testing |
-| Apache Tomcat 9 | Application server |
-| Gson 2.10.1 | JSON serialization |
-| Visual Studio Code | Development environment |
+![Apache Tomcat 9](https://img.shields.io/badge/Apache_Tomcat_9-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black)
+
+### Development & Version Control
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Visual Studio Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+
 
 ## 🏗️ System Architecture
 
