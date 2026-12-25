@@ -1,6 +1,6 @@
 <img width="2172" height="724" alt="foodiehub-banner png" src="https://github.com/user-attachments/assets/165f5f1a-d6ec-415d-bbfe-06d5ae88e79b" />
 
-
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 # 🍔 FoodieHub
 
