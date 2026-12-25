@@ -1,4 +1,5 @@
-![Uploading FoodieHub Online Ordering Showcase.png…]()
+<img width="2172" height="724" alt="foodiehub-banner png" src="https://github.com/user-attachments/assets/165f5f1a-d6ec-415d-bbfe-06d5ae88e79b" />
+
 
 
 # 🍔 FoodieHub
