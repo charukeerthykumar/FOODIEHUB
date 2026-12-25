@@ -15,15 +15,6 @@
 
 A full-stack Java web application for online food discovery, shopping cart management, coupon redemption, order placement, delivery tracking, and restaurant administration.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-17-orange?logo=openjdk" alt="Java 17"/>
-  <img src="https://img.shields.io/badge/Servlets-4.0-blue" alt="Servlets 4.0"/>
-  <img src="https://img.shields.io/badge/JSP-2.3-orange" alt="JSP 2.3"/>
-  <img src="https://img.shields.io/badge/MySQL-8.4-blue?logo=mysql" alt="MySQL 8.4"/>
-  <img src="https://img.shields.io/badge/Maven-3.x-C71A36?logo=apachemaven" alt="Maven"/>
-  <img src="https://img.shields.io/badge/Tomcat-9-F8DC75?logo=apachetomcat" alt="Tomcat 9"/>
-</p>
-
 ---
 
 ## 📌 Table of Contents
