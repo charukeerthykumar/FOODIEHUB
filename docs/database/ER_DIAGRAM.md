@@ -207,16 +207,34 @@ erDiagram
 
 ## Key Legend
 
-| Symbol | Meaning |
+### Column Constraints
+
+| Marker | Meaning |
 |---|---|
-| PK | Primary Key |
-| FK | Foreign Key |
-| UK | Unique Key |
+| PK | Primary Key — uniquely identifies each record. |
+| FK | Foreign Key — references a key in another table. |
+| UK | Unique Key — prevents duplicate values. |
+
+### Relationship Cardinality
+
+| Mermaid notation | Meaning |
+|---|---|
 | `||` | Exactly one |
 | `o|` | Zero or one |
-| `o{` | Zero or many |
 | `|{` | One or many |
+| `o{` | Zero or many |
 
+### Relationship Examples
+
+| Mermaid relationship | Interpretation |
+|---|---|
+| `A ||--|| B` | One-to-one |
+| `A ||--o| B` | One-to-zero-or-one |
+| `A ||--|{ B` | One-to-one-or-many |
+| `A ||--o{ B` | One-to-zero-or-many |
+| `A o|--o{ B` | Zero-or-one to zero-or-many |
+
+**Notation:** `o` means zero, `|` means one, and `{` means many. These symbols describe the minimum and maximum number of related records at each end of a relationship.
 ---
 
 **Note:** This ER diagram represents the FoodieHub V1 database design. Refer to [`DATABASE_SCHEMA.md`](DATABASE_SCHEMA.md) and [`foodiehub.sql`](../../database/foodiehub.sql) for the detailed schema and SQL definitions.
