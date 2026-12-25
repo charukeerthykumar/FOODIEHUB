@@ -313,17 +313,15 @@ cd FOODIEHUB
 SOURCE database/foodiehub.sql;
 ```
 
-The script creates the `foodiehub` database, its 12 tables, indexes, foreign-key relationships, and sample seed data.
+The script creates the `foodiehub` database, its 12 tables, and sample data.
 
-The sample data includes categories, food items, coupons, reviews, orders, order items, favourites, and demo accounts.
+**Note:** The SQL script initializes the database and includes table creation and seed data. Review it before running it against an existing database because it is intended for initialization.
 
-**Note:** Review the SQL script before executing it against an existing database. It is intended for database initialization and may recreate existing tables.
+## ðŸ” Database Configuration
 
-## 🔐 Database Configuration
+The application reads database settings through `DBConnection.java`.
 
-Database connection settings are managed by `com.foodiehub.util.DBConnection`.
-
-Create the local configuration file by copying:
+Create a local configuration file by copying:
 
 ```text
 src/main/resources/db.properties.example
@@ -359,13 +357,11 @@ FOODIEHUB_DB_PASSWORD
 
 ### Using Maven and Apache Tomcat 9 on Windows
 
-1. Open the FoodieHub project folder in Visual Studio Code.
+**1. Open the project** in Visual Studio Code.
 
-2. Make sure the MySQL Server service is running and the `foodiehub` database is available.
+**2. Start MySQL Server** and ensure the `foodiehub` database is available.
 
-3. Verify that your local `db.properties` file contains the correct database settings.
-
-4. Open the PowerShell terminal in the project root and build the application:
+**3. Build and test the project:**
 
 ```powershell
 mvn clean test package
@@ -389,11 +385,9 @@ target/FoodieHub.war
 Copy-Item ".\target\FoodieHub.war" "C:\Development\Tools\apache-tomcat-9.0.124\webapps\FoodieHub.war" -Force
 ```
 
-For a clean redeployment, stop Tomcat first, remove only the old FoodieHub WAR and its expanded application folder, copy the new WAR, and restart Tomcat.
+For a clean redeployment, stop Tomcat first, remove only the old FoodieHub WAR and its expanded application folder, copy the new WAR, and restart Tomcat. Do not remove the database or unrelated Tomcat applications.
 
-Do not delete the MySQL database or unrelated Tomcat applications.
-
-8. Open the application in your browser:
+**7. Open the application:**
 
 ```text
 http://localhost:8080/FoodieHub/
@@ -465,9 +459,59 @@ The existing tests cover:
 - HTML XSS escaping.
 - Percentage and flat coupon discount calculations.
 - Food discount percentage calculations.
-- Order lifecycle progress calculations.
+- Order lifecycle progress steps.
 
-### Manual Functional Verification Checklist
+### Build and Test Commands
+
+| Command | Purpose |
+|---|---|
+| `mvn clean` | Remove previous build artifacts |
+| `mvn compile` | Compile Java source code |
+| `mvn test` | Run JUnit tests |
+| `mvn clean package` | Build the deployable WAR |
+| `mvn clean test package` | Clean, test and package |
+
+Additional information is available in [TESTING.md](docs/testing/TESTING.md).
+
+## Application URLs
+
+Assuming Tomcat runs on port 8080:
+
+| Page | URL |
+|---|---|
+| Storefront | `http://localhost:8080/FoodieHub/` |
+| Food Menu | `/FoodieHub/menu` |
+| Customer Login | `/FoodieHub/login` |
+| Registration | `/FoodieHub/register` |
+| Shopping Cart | `/FoodieHub/cart` |
+| Checkout | `/FoodieHub/checkout` |
+| Order History | `/FoodieHub/orders` |
+| Wishlist | `/FoodieHub/favorites` |
+| Profile | `/FoodieHub/profile` |
+| Admin Login | `/FoodieHub/admin/login` |
+| Admin Dashboard | `/FoodieHub/admin/dashboard` |
+
+## Maven Commands
+
+| Command | Purpose |
+|---|---|
+| `mvn clean` | Remove previous build artifacts |
+| `mvn compile` | Compile Java source code |
+| `mvn test` | Run JUnit tests |
+| `mvn clean package` | Build the WAR package |
+| `mvn clean test package` | Clean, test and package |
+
+## Testing
+
+### Automated Unit Tests
+
+Tests are implemented in `src/test/java/com/foodiehub/util/SecurityAndValidationTest.java` using JUnit 5.
+
+Run the tests using `mvn test`.
+
+Coverage includes password hashing, Remember-Me cookie signing, input validation, HTML escaping, coupon calculations and order lifecycle calculations.
+
+### Manual Functional Verification
 
 The following workflows are intended for manual verification with MySQL and Tomcat running:
 
