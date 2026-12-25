@@ -22,3 +22,18 @@ Thumbs.db
 
 # Local Java modernization tooling
 .github/modernize/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration files
+db.properties
+
+# Java compiled files
+*.class
+
+# Temporary files
+*.tmp
+*.bak
