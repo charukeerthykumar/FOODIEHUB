@@ -1,200 +1,315 @@
-# FoodieHub
+# ðŸ” FoodieHub
 
-Smart Food Ordering and Restaurant Management Platform built with Java 17, Java Servlets, JSP, JDBC, MySQL, Maven, and Apache Tomcat 9.
+### Smart Food Ordering and Restaurant Management Platform
 
-## Project Overview
+A full-stack Java web application for discovering food, managing shopping carts, applying coupons, placing and tracking orders, and administering restaurant operations.
 
-FoodieHub is a full-stack Java web application designed for online food discovery, cart and coupon management, order placement, order-status tracking, and restaurant administration. The application follows a layered Model-View-Controller (MVC) and Data Access Object (DAO) architecture using `javax.servlet.*` APIs compatible with Apache Tomcat 9.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-17-orange?logo=openjdk" alt="Java 17"/>
+  <img src="https://img.shields.io/badge/Servlets-4.0-blue" alt="Servlets 4.0"/>
+  <img src="https://img.shields.io/badge/MySQL-8.4-blue?logo=mysql" alt="MySQL 8.4"/>
+  <img src="https://img.shields.io/badge/Maven-3.x-C71A36?logo=apachemaven" alt="Maven"/>
+  <img src="https://img.shields.io/badge/Tomcat-9-F8DC75?logo=apachetomcat" alt="Tomcat 9"/>
+</p>
 
-Customers browse categorized dishes, filter and search the menu, manage a persistent MySQL-backed cart, apply server-validated discount coupons, place orders using atomic JDBC transactions, manage delivery addresses, save favorites, submit reviews, and track order progression. Administrators sign in to a role-protected portal to view real-time MySQL metrics and Chart.js analytics, manage food items and categories, update order statuses, manage coupons, moderate reviews, and manage customer accounts.
+---
 
-## Problem Statement
+## ðŸ“Œ Table of Contents
 
-Manual and phone-based food ordering workflows often lead to order inaccuracies, inconsistent pricing, lack of visibility into order status, and scattered restaurant administration. Simple web prototypes frequently mix SQL queries inside JSP pages, trust client-submitted prices, or lack proper role-based authorization. FoodieHub addresses these gaps by separating presentation (JSP + JSTL), request routing (Servlets + Filters), data persistence (DAO + JDBC `PreparedStatement`), and relational storage (MySQL) with server-side validation and transactional order processing.
+- [Project Overview](#-project-overview)
+- [Project Objectives](#-project-objectives)
+- [Key Features](#-key-features)
+- [Technology Stack](#-technology-stack)
+- [System Architecture](#-system-architecture)
+- [Project Structure](#-project-structure)
+- [Database Design](#-database-design)
+- [Getting Started](#-getting-started)
+- [Database Configuration](#-database-configuration)
+- [Running the Application](#-running-the-application)
+- [Application URLs](#-application-urls)
+- [Testing](#-testing)
+- [Security](#-security)
+- [Payment Simulation](#-payment-simulation)
+- [Application Screenshots](#-application-screenshots)
+- [Future Enhancements](#-future-enhancements)
+- [Author](#-author)
 
-## Proposed Solution
+---
 
-FoodieHub provides two integrated interfaces backed by a normalized 12-table MySQL database (`foodiehub`):
+## ðŸš€ Project Overview
 
-- A customer-facing storefront with secure registration/login, search and dietary filters, persistent cart, coupon redemption, checkout, order tracking, wishlist, reviews, and profile/address management.
-- A role-protected admin dashboard that aggregates live MySQL statistics and provides full CRUD management over menu items, categories, orders, coupons, customers, and reviews.
+FoodieHub is a full-stack Java web application designed to provide an integrated online food ordering and restaurant management experience.
 
-## Features
+The application follows a layered **Model-View-Controller (MVC)** and **Data Access Object (DAO)** architecture. It uses Java Servlets and JSP for request handling and presentation, JDBC for database connectivity, and MySQL for persistent storage.
 
-### Customer Features
+FoodieHub provides two primary interfaces:
 
-- Registration, login, logout, session regeneration, and optional signed Remember-Me cookies
-- Profile editing, secure password updates (BCrypt), and multiple delivery address management
-- Dynamic home storefront with popular categories, active coupon offers, featured dishes, best sellers, and customer reviews
-- Menu browsing with keyword search, category filter, vegetarian/non-vegetarian filter, price/popularity/rating sorting, and pagination
-- Dish detail pages with prep time, calorie details, ratings, and customer review submission
-- Wishlist (favorites) toggle and saved favorites view
-- Persistent MySQL-backed cart with AJAX add-to-cart, quantity updates, item removal, coupon validation, delivery fee calculation (free above Rs. 499), and 5% GST computation on the server
-- Checkout supporting saved delivery addresses, Cash on Delivery (COD), and an explicit Payment Simulation (`SIMULATED_ONLINE`) modal that verifies simulated success or failure before creating an order (no real payment gateway or charges)
-- Transactional order placement (`OrderDAO.placeOrder`) with unique order numbers (`FH-YYYY-XXXXXX`), order confirmation, 5-stage order status tracking (`PLACED`, `ACCEPTED`, `PREPARING`, `OUT_FOR_DELIVERY`, `DELIVERED`), eligible order cancellation, and one-click reorder
+- **Customer Storefront:** Allows customers to explore dishes, manage carts, apply coupons, place orders, save favourites, and track deliveries.
+- **Admin Dashboard:** Allows administrators to manage food items, categories, orders, coupons, customers, and reviews through a role-protected interface.
 
-### Admin Features
+## ðŸŽ¯ Project Objectives
 
-- Role-protected admin login (`/admin/login`) enforced server-side by `AdminFilter`
-- Live dashboard KPIs (total revenue, total orders, pending/delivered counts, customer count, menu count) and Chart.js charts (7-day revenue trend, order status distribution, category sales)
-- Food item management: create, edit, delete, toggle availability/featured/bestseller status, set veg/non-veg classification, and upload custom images or choose preset food images
-- Category management: create, edit, reorder, activate/hide, and delete categories
-- Order management: filter orders by status, inspect full order and delivery details, update order lifecycle status, and record cancellation reasons
-- Coupon management: create percentage or flat coupons, toggle active status, and delete coupons
-- Customer management: view customer order counts and total spend, activate or suspend accounts
-- Review moderation: view customer reviews and delete reviews with automatic dish rating recalculation
+- Develop a complete online food ordering application using Java web technologies.
+- Provide customers with a convenient food discovery and ordering experience.
+- Implement secure authentication and role-based access control.
+- Maintain persistent customer, cart, and order information using MySQL.
+- Implement reliable order processing using JDBC transactions.
+- Provide administrators with centralized restaurant management and dashboard analytics.
+- Apply layered architecture and maintainable coding practices.
 
-## Technology Stack
+## âœ¨ Key Features
 
-- Backend Language: Java 17 (Oracle JDK 17)
-- Web Layer: Java Servlets 4.0 (`javax.servlet.*`, `javax.servlet.http.*`), Servlet Filters, `ServletContextListener`
-- View Layer: JavaServer Pages (JSP 2.3), JSTL 1.2, HTML5, CSS3, JavaScript, Bootstrap 5.3, Bootstrap Icons, Chart.js 4.4
-- Data Access: JDBC with `PreparedStatement` and atomic transactions
-- Database: MySQL 8.4 (`foodiehub` schema)
-- Security: jBCrypt 0.4 password hashing, HMAC-SHA256 signed Remember-Me cookies, HTML escaping (`EscapeUtil`), session-based auth and role filters
-- JSON Serialization: Gson 2.10.1
-- Build & Testing: Apache Maven 3.x (WAR packaging), JUnit 5 (`junit-jupiter` 5.10.2)
-- Application Server: Apache Tomcat 9
+### ðŸ‘¤ Customer Module
 
-## System Requirements
+- Customer registration, login, logout, and session management.
+- Optional signed Remember-Me cookies.
+- Profile editing and secure password updates.
+- Multiple delivery address management.
+- Dynamic homepage featuring categories, offers, featured dishes, best sellers, and reviews.
+- Menu browsing with keyword search and category filtering.
+- Vegetarian and non-vegetarian filtering.
+- Sorting by price, popularity, and ratings.
+- Pagination and individual food detail pages.
+- Persistent MySQL-backed shopping cart.
+- AJAX-based add-to-cart and quantity updates.
+- Coupon validation and discount calculation.
+- Checkout with saved delivery addresses.
+- Cash on Delivery and simulated online payment.
+- Order confirmation and order-status tracking.
+- Eligible order cancellation and reorder functionality.
+- Wishlist and customer review management.
 
-- Java Development Kit (JDK) 17
-- Apache Maven 3.8+
-- MySQL Server 8.4 (and MySQL Workbench or MySQL CLI)
-- Apache Tomcat 9.0.x (Tomcat 9 is required because the project uses `javax.servlet.*`)
-- Visual Studio Code (recommended)
-- Modern web browser (Chrome, Edge, or Firefox)
+### ðŸ› ï¸ Admin Module
 
-Verify Java and Maven in a terminal before building:
+- Role-protected administrator authentication.
+- Dashboard with live database statistics.
+- Revenue and order analytics using Chart.js.
+- Food item creation, editing, deletion, and availability management.
+- Featured and bestseller status management.
+- Food image upload and preset image selection.
+- Category creation, editing, ordering, activation, and deletion.
+- Order management and status updates.
+- Coupon creation and management.
+- Customer account activation and suspension.
+- Customer order-count and spending information.
+- Customer review moderation.
 
-```bash
+## ðŸ’» Technology Stack
+
+### Backend
+- Java 17
+- Java Servlets 4.0
+- Servlet Filters
+- JDBC
+
+### Frontend
+- JSP 2.3
+- JSTL 1.2
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5.3
+- Bootstrap Icons
+- Chart.js 4.4
+
+### Database
+- MySQL 8.4
+- MySQL Connector/J
+
+### Security
+- jBCrypt 0.4
+- HMAC-SHA256 signed Remember-Me cookies
+- PreparedStatements
+- Server-side validation
+- HTML escaping
+- Session-based authentication
+- Role-based authorization filters
+
+### Build, Testing and Deployment
+- Apache Maven 3.x
+- JUnit 5
+- Apache Tomcat 9
+- Visual Studio Code
+
+### Additional Library
+- Gson 2.10.1
+
+## ðŸ—ï¸ System Architecture
+
+FoodieHub uses a layered MVC architecture to separate application responsibilities.
+
+```mermaid
+flowchart TD
+    A[Customer / Administrator] --> B[Browser Interface]
+    B --> C[JSP + HTML + CSS + JavaScript]
+    C --> D[Servlets]
+    D --> E[Authentication and Authorization Filters]
+    E --> F[DAO Layer]
+    F --> G[JDBC]
+    G --> H[(MySQL Database)]
+
+    D --> I[Model Layer]
+    I --> C
+```
+
+### Architecture Layers
+
+| Layer | Responsibility |
+|---|---|
+| Presentation | JSP, JSTL, HTML, CSS and JavaScript |
+| Controller | Servlets handling incoming requests |
+| Filter | Authentication, authorization and request encoding |
+| Model | Java classes representing application entities |
+| DAO | Database operations and business data access |
+| Database | MySQL storage and relational data management |
+| Utility | Database connection, password hashing, validation and cookie utilities |
+
+## ðŸ“ Project Structure
+
+```text
+FoodieHub/
+â”‚
+â”œâ”€â”€ database/
+â”‚   â””â”€â”€ foodiehub.sql
+â”‚
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ architecture/
+â”‚   â”‚   â””â”€â”€ ARCHITECTURE.md
+â”‚   â”œâ”€â”€ database/
+â”‚   â”‚   â”œâ”€â”€ DATABASE_SCHEMA.md
+â”‚   â”‚   â””â”€â”€ ER_DIAGRAM.md
+â”‚   â”œâ”€â”€ security/
+â”‚   â”‚   â””â”€â”€ SECURITY.md
+â”‚   â”œâ”€â”€ setup/
+â”‚   â”‚   â””â”€â”€ SETUP_GUIDE.md
+â”‚   â””â”€â”€ testing/
+â”‚       â””â”€â”€ TESTING.md
+â”‚
+â”œâ”€â”€ screenshots/
+â”‚   â”œâ”€â”€ customer/
+â”‚   â””â”€â”€ admin/
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ main/
+â”‚   â”‚   â”œâ”€â”€ java/com/foodiehub/
+â”‚   â”‚   â”‚   â”œâ”€â”€ controller/
+â”‚   â”‚   â”‚   â”‚   â””â”€â”€ admin/
+â”‚   â”‚   â”‚   â”œâ”€â”€ dao/
+â”‚   â”‚   â”‚   â”œâ”€â”€ filter/
+â”‚   â”‚   â”‚   â”œâ”€â”€ model/
+â”‚   â”‚   â”‚   â””â”€â”€ util/
+â”‚   â”‚   â”‚
+â”‚   â”‚   â”œâ”€â”€ resources/
+â”‚   â”‚   â”‚   â””â”€â”€ db.properties.example
+â”‚   â”‚   â”‚
+â”‚   â”‚   â””â”€â”€ webapp/
+â”‚   â”‚       â”œâ”€â”€ assets/
+â”‚   â”‚       â”œâ”€â”€ WEB-INF/
+â”‚   â”‚       â”‚   â””â”€â”€ views/
+â”‚   â”‚       â””â”€â”€ index.jsp
+â”‚   â”‚
+â”‚   â””â”€â”€ test/
+â”‚       â””â”€â”€ java/com/foodiehub/util/
+â”‚           â””â”€â”€ SecurityAndValidationTest.java
+â”‚
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ pom.xml
+â””â”€â”€ README.md
+```
+
+## ðŸ—„ï¸ Database Design
+
+FoodieHub uses a relational MySQL database named `foodiehub`, consisting of 12 tables.
+
+| Table | Purpose |
+|---|---|
+| `customers` | Customer account information |
+| `admins` | Administrator accounts |
+| `addresses` | Customer delivery addresses |
+| `categories` | Food categories |
+| `food_items` | Food item information |
+| `carts` | Customer shopping carts |
+| `cart_items` | Items added to carts |
+| `coupons` | Discount coupon information |
+| `orders` | Customer order records |
+| `order_items` | Individual items within orders |
+| `favorites` | Customer wishlist |
+| `reviews` | Customer food reviews and ratings |
+
+The database uses InnoDB and foreign-key relationships to maintain relational integrity.
+
+### Database Documentation
+
+- [Database Schema](docs/database/DATABASE_SCHEMA.md)
+- [Entity Relationship Diagram](docs/database/ER_DIAGRAM.md)
+
+## âš™ï¸ Getting Started
+
+### Prerequisites
+
+Make sure the following software is installed:
+
+| Software | Requirement |
+|---|---|
+| JDK | Java 17 |
+| Apache Maven | 3.8+ |
+| MySQL Server | 8.4 |
+| Apache Tomcat | 9.0.x |
+| Code Editor | Visual Studio Code recommended |
+| Browser | Chrome, Edge or Firefox |
+
+Tomcat 9 is required for this V1 implementation because it uses the `javax.servlet.*` APIs.
+
+Verify Java and Maven:
+
+```powershell
 java -version
 mvn -version
 ```
 
-## Project Structure
+### 1. Clone the Repository
 
-```text
-FoodieHub/
-├── pom.xml
-├── README.md
-├── .gitignore
-├── database/
-│   └── foodiehub.sql
-└── src/
-    ├── main/
-    │   ├── java/com/foodiehub/
-    │   │   ├── controller/
-    │   │   │   ├── AuthServlet.java
-    │   │   │   ├── CartServlet.java
-    │   │   │   ├── CheckoutServlet.java
-    │   │   │   ├── FavoriteServlet.java
-    │   │   │   ├── FoodDetailServlet.java
-    │   │   │   ├── HomeServlet.java
-    │   │   │   ├── MenuServlet.java
-    │   │   │   ├── OrderServlet.java
-    │   │   │   ├── ProfileServlet.java
-    │   │   │   ├── ReviewServlet.java
-    │   │   │   └── admin/
-    │   │   │       ├── AdminAuthServlet.java
-    │   │   │       ├── AdminCategoryServlet.java
-    │   │   │       ├── AdminCouponServlet.java
-    │   │   │       ├── AdminCustomerServlet.java
-    │   │   │       ├── AdminDashboardServlet.java
-    │   │   │       ├── AdminFoodServlet.java
-    │   │   │       ├── AdminOrderServlet.java
-    │   │       │       └── AdminReviewServlet.java
-    │   │   ├── dao/
-    │   │   │   ├── AddressDAO.java
-    │   │   │   ├── AdminDAO.java
-    │   │   │   ├── CartDAO.java
-    │   │   │   ├── CategoryDAO.java
-    │   │   │   ├── CouponDAO.java
-    │   │   │   ├── CustomerDAO.java
-    │   │   │   ├── DashboardDAO.java
-    │   │   │   ├── FavoriteDAO.java
-    │   │   │   ├── FoodItemDAO.java
-    │   │   │   ├── OrderDAO.java
-    │   │   │   └── ReviewDAO.java
-    │   │   ├── filter/
-    │   │   │   ├── AdminFilter.java
-    │   │   │   ├── AuthFilter.java
-    │   │   │   └── EncodingFilter.java
-    │   │   ├── model/
-    │   │   │   ├── Address.java
-    │   │   │   ├── Admin.java
-    │   │   │   ├── CartItem.java
-    │   │   │   ├── Category.java
-    │   │   │   ├── Coupon.java
-    │   │   │   ├── Customer.java
-    │   │   │   ├── DashboardStats.java
-    │   │   │   ├── FoodItem.java
-    │   │   │   ├── Order.java
-    │   │   │   ├── OrderItem.java
-    │   │   │   └── Review.java
-    │   │   └── util/
-    │   │       ├── AppStartupListener.java
-    │   │       ├── CookieUtil.java
-    │   │       ├── DBConnection.java
-    │   │       ├── EscapeUtil.java
-    │   │       ├── PasswordUtil.java
-    │   │       └── ValidationUtil.java
-    │   ├── resources/
-    │   │   ├── db.properties.example
-    │   │   └── db.properties (local configuration, git-ignored)
-    │   └── webapp/
-    │       ├── index.jsp
-    │       ├── assets/
-    │       │   ├── css/style.css
-    │       │   ├── js/app.js
-    │       │   └── images/
-    │       └── WEB-INF/
-    │           ├── web.xml
-    │           └── views/
-    │               ├── home.jsp
-    │               ├── menu.jsp
-    │               ├── food-detail.jsp
-    │               ├── auth/
-    │               ├── customer/
-    │               ├── admin/
-    │               ├── common/
-    │               └── error/
-    └── test/
-        └── java/com/foodiehub/util/
-            └── SecurityAndValidationTest.java
+```powershell
+git clone https://github.com/charukeerthykumar/FOODIEHUB.git
 ```
 
-## Database Setup
+Navigate to the project directory:
 
-The schema and sample seed script is located at `database/foodiehub.sql`.
+```powershell
+cd FOODIEHUB
+```
 
-Tables created in the `foodiehub` database:
-1. `customers`
-2. `admins`
-3. `addresses`
-4. `categories`
-5. `food_items`
-6. `carts`
-7. `cart_items`
-8. `coupons`
-9. `orders`
-10. `order_items`
-11. `favorites`
-12. `reviews`
+### 2. Set Up the Database
 
-To initialize the database:
-1. Start MySQL Server.
+1. Start the MySQL Server.
 2. Open MySQL Workbench or the MySQL command-line client.
-3. Run `database/foodiehub.sql` (for example in MySQL CLI: `SOURCE database/foodiehub.sql;`).
+3. Execute the database script:
 
-This creates the `foodiehub` database, all 12 tables with foreign keys and indexes, 6 categories, 14 dishes, 3 coupons (`WELCOME20`, `FEAST100`, `FOODIE50`), sample reviews, sample orders, and seeded demo accounts.
+```sql
+SOURCE database/foodiehub.sql;
+```
 
-## Database Configuration
+The script creates the `foodiehub` database, its 12 tables, and sample data.
 
-Database connection settings are read by `com.foodiehub.util.DBConnection` from `src/main/resources/db.properties` and can also be overridden with environment variables (`FOODIEHUB_DB_URL`, `FOODIEHUB_DB_USER`, `FOODIEHUB_DB_PASSWORD`).
+**Note:** The SQL script initializes the database and includes table creation and seed data. Review it before running it against an existing database because it is intended for initialization.
 
-1. Copy `src/main/resources/db.properties.example` to `src/main/resources/db.properties`.
-2. Update the file with your local MySQL credentials:
+## ðŸ” Database Configuration
+
+The application reads database settings through `DBConnection.java`.
+
+Create a local configuration file by copying:
+
+```text
+src/main/resources/db.properties.example
+```
+
+to:
+
+```text
+src/main/resources/db.properties
+```
+
+Update the local configuration:
 
 ```properties
 db.driver=com.mysql.cj.jdbc.Driver
@@ -203,134 +318,294 @@ db.username=YOUR_MYSQL_USERNAME
 db.password=YOUR_MYSQL_PASSWORD
 ```
 
-Do not commit `src/main/resources/db.properties` with real credentials to version control (it is excluded in `.gitignore`).
+Alternatively, database settings can be supplied using environment variables:
 
-## Installation and Setup
+```text
+FOODIEHUB_DB_URL
+FOODIEHUB_DB_USER
+FOODIEHUB_DB_PASSWORD
+```
 
-1. Ensure JDK 17, Apache Maven, MySQL Server 8.4, and Apache Tomcat 9 are installed.
-2. Import `database/foodiehub.sql` into MySQL.
-3. Create `src/main/resources/db.properties` from `src/main/resources/db.properties.example` with your MySQL username and password.
-4. Build the WAR package using Maven from the `FoodieHub` folder (where `pom.xml` is located).
+**Important:** Never commit real database credentials. The local `db.properties` file is excluded through `.gitignore`.
 
-## Running the Project
+## â–¶ï¸ Running the Application
 
-### Using VS Code, Maven, and Apache Tomcat 9 (Windows)
+### Using Maven and Apache Tomcat 9 on Windows
 
-1. Open the `FoodieHub` project folder in Visual Studio Code.
-2. Make sure the MySQL 8.4 Windows service (`MySQL84`) is running.
-3. Confirm `src/main/resources/db.properties` contains your local database settings. The local file is git-ignored and must not be committed.
+**1. Open the project** in Visual Studio Code.
 
-   Example connection settings (replace the username and password with your own local credentials):
+**2. Start MySQL Server** and ensure the `foodiehub` database is available.
 
-   ```properties
-   db.driver=com.mysql.cj.jdbc.Driver
-   db.url=jdbc:mysql://localhost:3306/foodiehub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8
-   db.username=YOUR_MYSQL_USERNAME
-   db.password=YOUR_MYSQL_PASSWORD
-   ```
+**3. Build and test the project:**
 
-4. Open the VS Code PowerShell terminal in the project root and build the WAR:
+```powershell
+mvn clean test package
+```
 
-   ```powershell
-   mvn clean test package
-   ```
+**4. Verify the generated WAR file:**
 
-5. Verify that `target/FoodieHub.war` was generated.
-6. Start Tomcat (adjust the path if Tomcat is installed elsewhere):
+```text
+target/FoodieHub.war
+```
 
-   ```powershell
-   & "C:\Development\Tools\apache-tomcat-9.0.124\bin\startup.bat"
-   ```
+**5. Start Apache Tomcat 9:**
 
-7. Deploy the WAR to Tomcat:
+```powershell
+& "C:\Development\Tools\apache-tomcat-9.0.124\bin\startup.bat"
+```
 
-   ```powershell
-   Copy-Item ".\target\FoodieHub.war" "C:\Development\Tools\apache-tomcat-9.0.124\webapps\FoodieHub.war" -Force
-   ```
+**6. Deploy the generated WAR file:**
 
-   For a clean redeployment, stop Tomcat first, remove the old `webapps\FoodieHub` expanded application folder and old `webapps\FoodieHub.war`, copy the new WAR, and start Tomcat again. Do not delete the MySQL database.
+```powershell
+Copy-Item ".\target\FoodieHub.war" "C:\Development\Tools\apache-tomcat-9.0.124\webapps\FoodieHub.war" -Force
+```
 
-8. Open `http://localhost:8080/FoodieHub/` in your browser.
-9. Stop Tomcat when finished:
+For a clean redeployment, stop Tomcat first, remove only the old FoodieHub WAR and its expanded application folder, copy the new WAR, and restart Tomcat. Do not remove the database or unrelated Tomcat applications.
 
-   ```powershell
-   & "C:\Development\Tools\apache-tomcat-9.0.124\bin\shutdown.bat"
-   ```
+**7. Open the application:**
+
+```text
+http://localhost:8080/FoodieHub/
+```
+
+**8. Stop Tomcat when finished:**
+
+```powershell
+& "C:\Development\Tools\apache-tomcat-9.0.124\bin\shutdown.bat"
+```
+
+For additional setup details, see [SETUP_GUIDE.md](docs/setup/SETUP_GUIDE.md).
+
+## ðŸŒ Application URLs
+
+Assuming Tomcat is running on port `8080`:
+
+| Page | URL |
+|---|---|
+| Storefront | `/FoodieHub/` |
+| Food Menu | `/FoodieHub/menu` |
+| Customer Login | `/FoodieHub/login` |
+| Customer Registration | `/FoodieHub/register` |
+| Shopping Cart | `/FoodieHub/cart` |
+| Checkout | `/FoodieHub/checkout` |
+| Order History | `/FoodieHub/orders` |
+| Wishlist | `/FoodieHub/favorites` |
+| Customer Profile | `/FoodieHub/profile` |
+| Admin Login | `/FoodieHub/admin/login` |
+| Admin Dashboard | `/FoodieHub/admin/dashboard` |
+
+## ðŸ§ª Testing
+
+FoodieHub includes automated unit tests implemented using JUnit 5.
+
+Run the test suite:
+
+```powershell
+mvn test
+```
+
+### Automated Test Coverage
+
+The existing `SecurityAndValidationTest.java` covers:
+
+- BCrypt password hashing and verification.
+- Remember-Me cookie signing and tamper rejection.
+- Email, phone and slug validation.
+- HTML XSS escaping.
+- Percentage and flat coupon discount calculations.
+- Food discount percentage calculations.
+- Order lifecycle progress steps.
+
+### Build and Test Commands
+
+| Command | Purpose |
+|---|---|
+| `mvn clean` | Remove previous build artifacts |
+| `mvn compile` | Compile Java source code |
+| `mvn test` | Run JUnit tests |
+| `mvn clean package` | Build the deployable WAR |
+| `mvn clean test package` | Clean, test and package |
+
+Additional information is available in [TESTING.md](docs/testing/TESTING.md).
 
 ## Application URLs
 
-Assuming Tomcat runs on port 8080 with the `FoodieHub` context path:
+Assuming Tomcat runs on port 8080:
 
-- Storefront Home: `http://localhost:8080/FoodieHub/` (or `/home`)
-- Food Menu: `http://localhost:8080/FoodieHub/menu`
-- Customer Login: `http://localhost:8080/FoodieHub/login`
-- Customer Registration: `http://localhost:8080/FoodieHub/register`
-- Shopping Cart: `http://localhost:8080/FoodieHub/cart`
-- Checkout: `http://localhost:8080/FoodieHub/checkout`
-- Order History: `http://localhost:8080/FoodieHub/orders`
-- Wishlist: `http://localhost:8080/FoodieHub/favorites`
-- Profile & Addresses: `http://localhost:8080/FoodieHub/profile`
-- Admin Login: `http://localhost:8080/FoodieHub/admin/login`
-- Admin Dashboard: `http://localhost:8080/FoodieHub/admin/dashboard`
+| Page | URL |
+|---|---|
+| Storefront | `http://localhost:8080/FoodieHub/` |
+| Food Menu | `/FoodieHub/menu` |
+| Customer Login | `/FoodieHub/login` |
+| Registration | `/FoodieHub/register` |
+| Shopping Cart | `/FoodieHub/cart` |
+| Checkout | `/FoodieHub/checkout` |
+| Order History | `/FoodieHub/orders` |
+| Wishlist | `/FoodieHub/favorites` |
+| Profile | `/FoodieHub/profile` |
+| Admin Login | `/FoodieHub/admin/login` |
+| Admin Dashboard | `/FoodieHub/admin/dashboard` |
 
 ## Maven Commands
 
-Run from the `FoodieHub` project root:
-
-- Clean previous build artifacts: `mvn clean`
-- Compile source code (Java 17): `mvn compile`
-- Run JUnit 5 unit tests: `mvn test`
-- Package deployable WAR (`target/FoodieHub.war`): `mvn clean package`
-- Run full clean, test, and WAR build: `mvn clean test package`
-
-## Admin Setup
-
-Seeded accounts are included in `database/foodiehub.sql`. On application startup, `AppStartupListener` connects to MySQL and ensures the seeded placeholder hashes are updated to valid BCrypt hashes for the seeded demo credentials:
-
-- Admin Portal (`/admin/login`): username `admin`, password `Admin@123`
-- Customer Demo Account (`/login`): email `customer@foodiehub.local`, password `Customer@123`
-
-Change default passwords before any shared or public deployment.
+| Command | Purpose |
+|---|---|
+| `mvn clean` | Remove previous build artifacts |
+| `mvn compile` | Compile Java source code |
+| `mvn test` | Run JUnit tests |
+| `mvn clean package` | Build the WAR package |
+| `mvn clean test package` | Clean, test and package |
 
 ## Testing
 
 ### Automated Unit Tests
 
-Unit tests are implemented in `src/test/java/com/foodiehub/util/SecurityAndValidationTest.java` using JUnit 5 (`mvn test`), verifying:
-- BCrypt password hashing and verification (`PasswordUtil`)
-- HMAC-SHA256 Remember-Me cookie signing and tamper rejection (`CookieUtil`)
-- Email/phone/slug validation and HTML XSS escaping (`ValidationUtil`, `EscapeUtil`)
-- Percentage and flat coupon discount calculations (`Coupon`)
-- Food discount percentage and order lifecycle progress steps (`FoodItem`, `Order`)
+Tests are implemented in `src/test/java/com/foodiehub/util/SecurityAndValidationTest.java` using JUnit 5.
 
-### Manual Functional Verification Checklist (Requires Running MySQL + Tomcat 9)
+Run the tests using `mvn test`.
 
-- Customer registration, login, Remember-Me cookie restoration, profile edit, password change, address CRUD, and logout
-- Menu search, category filtering, veg/non-veg filtering, price/popularity/rating sorting, and pagination
-- AJAX add-to-cart, cart quantity updates, item removal, coupon validation (`WELCOME20`, `FEAST100`, `FOODIE50`), and checkout
-- Order placement (`COD` and `SIMULATED_ONLINE` payment simulation: success, failure, and cancel flows), order confirmation, 5-step order status tracking, cancellation, and reorder
-- Wishlist toggle and dish review/rating submission
-- Admin login, route protection when unauthenticated, dashboard KPIs and Chart.js charts, food CRUD with image upload, category CRUD, order status updates, coupon management, customer activation/suspension, and review moderation
+Coverage includes password hashing, Remember-Me cookie signing, input validation, HTML escaping, coupon calculations and order lifecycle calculations.
 
-## Payment Simulation
+### Manual Functional Verification
 
-FoodieHub does not connect to a live third-party payment gateway and does not process real financial transactions. At checkout (`/checkout`), customers can select either Cash on Delivery (`COD`) or Simulated Online Payment (`SIMULATED_ONLINE`, labelled Payment Simulation with the notice "This is a simulated payment. No real money will be charged."):
+The following workflows are intended for manual verification with MySQL and Tomcat running:
 
-- Selecting `COD` places the order immediately with `payment_method = COD` and `payment_status = PENDING` (updated to `SIMULATED_PAID` when an admin marks the order `DELIVERED`).
-- Selecting `SIMULATED_ONLINE` opens a Payment Simulation confirmation modal before order creation:
-  - Simulate Successful Payment sends `paymentOutcome=SUCCESS` to `CheckoutServlet`, which validates the server-side cart and creates the order with `payment_status = SIMULATED_PAID`.
-  - Simulate Failed Payment sends `paymentOutcome=FAILED`, so `CheckoutServlet` stops before `OrderDAO.placeOrder`, keeps the cart intact, does not mark any order as paid, and redirects back to `/checkout` with an error message.
-  - Cancel closes the modal without submitting an order.
-  - Cancelling a `SIMULATED_PAID` order updates `payment_status` to `REFUNDED` in MySQL.
+- Customer registration, login, profile and address management.
+- Menu search, filtering, sorting and pagination.
+- Cart operations, coupon validation and checkout.
+- Order placement, tracking, cancellation and reorder.
+- Wishlist and review management.
+- Admin authentication, dashboard and management operations.
 
-## Future Enhancements
+See [TESTING.md](docs/testing/TESTING.md) for additional details.
 
-- Integration with a live payment gateway (such as Razorpay or Stripe)
-- Real-time order notifications via email, SMS, or WebSockets
-- Multi-restaurant and multi-vendor onboarding support
-- Live delivery partner assignment and map-based tracking
-- Personalized dish recommendations based on order history
+## ðŸ›¡ï¸ Security
 
-## Author
+Security-related implementation includes:
 
-Charukeerthy Kumar
+- BCrypt password hashing.
+- JDBC PreparedStatements for parameterized database queries.
+- Server-side validation of user inputs.
+- HTML output escaping to help prevent XSS.
+- Session-based authentication.
+- Role-based authorization using servlet filters.
+- HMAC-SHA256 signed Remember-Me cookies.
+- Server-side coupon and order calculations.
+- Transactional order placement.
+- Local database configuration excluded from version control.
+
+See [SECURITY.md](docs/security/SECURITY.md) for further details.
+
+## ðŸ’³ Payment Simulation
+
+FoodieHub does not integrate with a live third-party payment gateway and does not process real financial transactions.
+
+The checkout supports:
+
+- **Cash on Delivery (COD):** Places the order with a pending payment status.
+- **Simulated Online Payment:** Provides a simulated success, failure and cancellation flow.
+
+The simulated online payment process:
+
+1. Displays a payment simulation confirmation modal.
+2. Allows the customer to simulate successful or failed payment.
+3. Validates the outcome on the server.
+4. Creates the order only when the simulated payment succeeds.
+5. Keeps the cart intact when simulated payment fails.
+6. Updates the simulated payment status when eligible order cancellation occurs.
+
+No real money is charged.
+
+## ðŸ“¸ Application Screenshots
+
+The following screenshots showcase the customer storefront and administrator dashboard.
+
+### ðŸ‘¤ Customer Interface
+
+#### Homepage
+
+![FoodieHub Homepage Hero](screenshots/customer/01-homepage-hero.png)
+
+![Homepage Categories and Coupons](screenshots/customer/02-homepage-categories-coupons.png)
+
+![Homepage Featured Dishes](screenshots/customer/03-homepage-featured-dishes.png)
+
+![Homepage Bestsellers](screenshots/customer/04-homepage-bestsellers.png)
+
+![Homepage Benefits and Reviews](screenshots/customer/05-homepage-benefits-reviews.png)
+
+#### Menu and Food Discovery
+
+![Menu Overview](screenshots/customer/06-menu-overview.png)
+
+![Menu Dishes Row Two](screenshots/customer/07-menu-dishes-row-two.png)
+
+![Menu Dishes Row Three](screenshots/customer/08-menu-dishes-row-three.png)
+
+![Food Item Details and Review](screenshots/customer/16-food-item-details-review.png)
+
+#### Cart and Checkout
+
+![Shopping Cart and Coupon](screenshots/customer/09-shopping-cart-coupon.png)
+
+![Checkout Order Review](screenshots/customer/10-checkout-order-review.png)
+
+![Order Confirmation and Tracking](screenshots/customer/11-order-confirmation-tracking.png)
+
+#### Customer Account and Orders
+
+![Order Details and Cancellation](screenshots/customer/12-order-details-cancellation.png)
+
+![Customer Wishlist](screenshots/customer/13-customer-wishlist.png)
+
+![Customer Profile and Addresses](screenshots/customer/14-customer-profile-addresses.png)
+
+![Customer Order History](screenshots/customer/15-customer-order-history.png)
+
+### ðŸ› ï¸ Administrator Interface
+
+#### Admin Dashboard
+
+![Admin Dashboard Overview](screenshots/admin/01-admin-dashboard-overview.webp)
+
+![Admin Dashboard Lower Section](screenshots/admin/02-admin-dashboard-lower-section.webp)
+
+#### Restaurant Management
+
+![Order Management](screenshots/admin/03-order-management.webp)
+
+![Food Item Management Form](screenshots/admin/04-food-item-management-form.webp)
+
+![Food Item Management List](screenshots/admin/05-food-item-management-list.webp)
+
+![Category Management](screenshots/admin/06-category-management.webp)
+
+![Coupon Management](screenshots/admin/07-coupon-management.webp)
+
+![Customer Management](screenshots/admin/08-customer-management.webp)
+
+![Reviews Moderation](screenshots/admin/09-reviews-moderation.webp)
+
+## ðŸ”® Future Enhancements
+
+Potential improvements for future versions include:
+
+- Integration with a live payment gateway such as Razorpay or Stripe.
+- Real-time order notifications through email, SMS or WebSockets.
+- Multi-restaurant and multi-vendor onboarding.
+- Delivery partner assignment and map-based tracking.
+- Personalized food recommendations based on order history.
+
+## ðŸ‘©â€ðŸ’» Author
+
+**Charukeerthy Kumar**
+
+B.E. Computer Science and Engineering
+
+JSS Science and Technology University
+
+GitHub: [@charukeerthykumar](https://github.com/charukeerthykumar)
+
+---
+
+â­ If you find this project interesting, consider giving the repository a star!
