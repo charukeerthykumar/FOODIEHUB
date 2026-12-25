@@ -9,6 +9,11 @@
 ![Maven](https://img.shields.io/badge/Maven-3.x-red)
 ![Tomcat](https://img.shields.io/badge/Apache_Tomcat-9-yellow)
 
+[![GitHub release](https://img.shields.io/github/v/release/charukeerthykumar/FOODIEHUB)](https://github.com/charukeerthykumar/FOODIEHUB/releases)
+
+![GitHub repo size](https://img.shields.io/github/repo-size/charukeerthykumar/FOODIEHUB)
+![GitHub last commit](https://img.shields.io/github/last-commit/charukeerthykumar/FOODIEHUB)
+
 # 🍔 FoodieHub
 
 ### Smart Food Ordering and Restaurant Management Platform
