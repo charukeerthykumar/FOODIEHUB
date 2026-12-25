@@ -648,6 +648,19 @@ Potential improvements for future versions include:
 - Delivery partner assignment and map-based tracking.
 - Personalized dish recommendations based on customer order history.
 
+## 🤝 Contributing
+
+Contributions, suggestions, and bug reports are welcome!
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes and test them.
+4. Commit your changes with a descriptive message.
+5. Open a pull request describing your improvements.
+
+For bugs or feature suggestions, please open an issue in the GitHub repository.
+
+
 ## 👩‍💻 Author
 
 **Charukeerthy Kumar**
