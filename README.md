@@ -1,3 +1,5 @@
+![FoodieHub Banner](https://github.com/user-attachments/assets/...)
+
 # 🍔 FoodieHub
 
 ### Smart Food Ordering and Restaurant Management Platform
