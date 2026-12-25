@@ -1,7 +1,10 @@
-<img width="2172" height="724" alt="foodiehub-banner png" src="https://github.com/user-attachments/assets/165f5f1a-d6ec-415d-bbfe-06d5ae88e79b" />
+ <div align="center">
+  <img width="100%" alt="FoodieHub Banner" src="https://github.com/user-attachments/assets/165f5f1a-d6ec-415d-bbfe-06d5ae88e79b" />
+</div>
+
+<div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Servlets](https://img.shields.io/badge/Servlets-4.0-blue)
 ![JSP](https://img.shields.io/badge/JSP-2.3-orange)
@@ -10,9 +13,10 @@
 ![Tomcat](https://img.shields.io/badge/Apache_Tomcat-9-yellow)
 
 [![GitHub release](https://img.shields.io/github/v/release/charukeerthykumar/FOODIEHUB)](https://github.com/charukeerthykumar/FOODIEHUB/releases)
-
 ![GitHub repo size](https://img.shields.io/github/repo-size/charukeerthykumar/FOODIEHUB)
 ![GitHub last commit](https://img.shields.io/github/last-commit/charukeerthykumar/FOODIEHUB)
+
+</div>
 
 # 🍔 FoodieHub
 
@@ -43,6 +47,8 @@ A full-stack Java web application for online food discovery, shopping cart manag
 - [Payment Simulation](#-payment-simulation)
 - [Application Screenshots](#-application-screenshots)
 - [Future Enhancements](#-future-enhancements)
+- [Contributing](#-contributing)
+- [License](#-license)
 - [Author](#-author)
 
 ---
@@ -139,6 +145,7 @@ Administrators can access a role-protected dashboard to monitor restaurant stati
 | Technology | Purpose |
 |---|---|
 | MySQL 8.4 | Relational database |
+| InnoDB | Database storage engine |
 | MySQL Connector/J | Java-MySQL connectivity |
 
 ### Security
@@ -244,6 +251,7 @@ FoodieHub/
 │           └── SecurityAndValidationTest.java
 │
 ├── .gitignore
+├── LICENSE
 ├── pom.xml
 └── README.md
 ```
@@ -266,6 +274,16 @@ FoodieHub uses a relational MySQL database named `foodiehub`, consisting of 12 t
 | `order_items` | Individual items within orders |
 | `favorites` | Customer wishlist |
 | `reviews` | Customer reviews and ratings |
+
+### Database Configuration Details
+
+| Property | Value |
+|---|---|
+| Database Name | `foodiehub` |
+| DBMS | MySQL 8.4 |
+| Storage Engine | InnoDB |
+| Character Set | `utf8mb4` |
+| Number of Tables | 12 |
 
 The database uses InnoDB and foreign-key relationships to maintain relational integrity.
 
@@ -324,7 +342,7 @@ The script creates the `foodiehub` database, its 12 tables, and sample data.
 
 **Note:** The SQL script initializes the database and includes table creation and seed data. Review it before running it against an existing database because it is intended for initialization.
 
-## ðŸ” Database Configuration
+## 🔐 Database Configuration
 
 The application reads database settings through `DBConnection.java`.
 
@@ -374,19 +392,19 @@ FOODIEHUB_DB_PASSWORD
 mvn clean test package
 ```
 
-5. Verify that Maven generated:
+**4. Verify that Maven generated:**
 
 ```text
 target/FoodieHub.war
 ```
 
-6. Start Apache Tomcat 9. Adjust the path if Tomcat is installed elsewhere:
+**5. Start Apache Tomcat 9.** Adjust the path if Tomcat is installed elsewhere:
 
 ```powershell
 & "C:\Development\Tools\apache-tomcat-9.0.124\bin\startup.bat"
 ```
 
-7. Deploy the generated WAR file:
+**6. Deploy the generated WAR file:**
 
 ```powershell
 Copy-Item ".\target\FoodieHub.war" "C:\Development\Tools\apache-tomcat-9.0.124\webapps\FoodieHub.war" -Force
@@ -400,7 +418,7 @@ For a clean redeployment, stop Tomcat first, remove only the old FoodieHub WAR a
 http://localhost:8080/FoodieHub/
 ```
 
-9. Stop Tomcat when finished:
+**8. Stop Tomcat when finished:**
 
 ```powershell
 & "C:\Development\Tools\apache-tomcat-9.0.124\bin\shutdown.bat"
@@ -467,56 +485,6 @@ The existing tests cover:
 - Percentage and flat coupon discount calculations.
 - Food discount percentage calculations.
 - Order lifecycle progress steps.
-
-### Build and Test Commands
-
-| Command | Purpose |
-|---|---|
-| `mvn clean` | Remove previous build artifacts |
-| `mvn compile` | Compile Java source code |
-| `mvn test` | Run JUnit tests |
-| `mvn clean package` | Build the deployable WAR |
-| `mvn clean test package` | Clean, test and package |
-
-Additional information is available in [TESTING.md](docs/testing/TESTING.md).
-
-## Application URLs
-
-Assuming Tomcat runs on port 8080:
-
-| Page | URL |
-|---|---|
-| Storefront | `http://localhost:8080/FoodieHub/` |
-| Food Menu | `/FoodieHub/menu` |
-| Customer Login | `/FoodieHub/login` |
-| Registration | `/FoodieHub/register` |
-| Shopping Cart | `/FoodieHub/cart` |
-| Checkout | `/FoodieHub/checkout` |
-| Order History | `/FoodieHub/orders` |
-| Wishlist | `/FoodieHub/favorites` |
-| Profile | `/FoodieHub/profile` |
-| Admin Login | `/FoodieHub/admin/login` |
-| Admin Dashboard | `/FoodieHub/admin/dashboard` |
-
-## Maven Commands
-
-| Command | Purpose |
-|---|---|
-| `mvn clean` | Remove previous build artifacts |
-| `mvn compile` | Compile Java source code |
-| `mvn test` | Run JUnit tests |
-| `mvn clean package` | Build the WAR package |
-| `mvn clean test package` | Clean, test and package |
-
-## Testing
-
-### Automated Unit Tests
-
-Tests are implemented in `src/test/java/com/foodiehub/util/SecurityAndValidationTest.java` using JUnit 5.
-
-Run the tests using `mvn test`.
-
-Coverage includes password hashing, Remember-Me cookie signing, input validation, HTML escaping, coupon calculations and order lifecycle calculations.
 
 ### Manual Functional Verification
 
@@ -667,6 +635,9 @@ Contributions, suggestions, and bug reports are welcome!
 
 For bugs or feature suggestions, please open an issue in the GitHub repository.
 
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## 👩‍💻 Author
 
