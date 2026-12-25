@@ -4,14 +4,21 @@ target/
 # Local database credentials
 src/main/resources/db.properties
 
-# IDE files
-.vscode/
+# IDE-specific files
 .classpath
 .project
 .settings/
+.idea/
+
+# VS Code shared project settings
+.vscode/*.log
 
 # Logs
 *.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db
 
 # Local Java modernization tooling
 .github/modernize/
