@@ -113,6 +113,31 @@ Do not publish passwords, database credentials, API keys, or other sensitive inf
 
 For security concerns, follow the instructions in [SECURITY.md](SECURITY.md).
 
+## Commit Message Guidelines
+
+Please use clear and descriptive commit messages.
+
+Recommended format:
+
+`<type>: <short description>`
+
+Common types:
+
+- `feat`: Add a new feature
+- `fix`: Fix a bug
+- `docs`: Documentation changes
+- `refactor`: Code restructuring without changing functionality
+- `test`: Add or update tests
+- `chore`: Maintenance tasks
+
+Examples:
+
+- `docs: improve setup instructions`
+- `fix: resolve cart quantity update issue`
+- `test: add validation test cases`
+
+Keep commit messages concise and explain what the change accomplishes.
+
 ## Questions and Discussions
 
 For general questions, ideas, and project discussions, use the GitHub Discussions section when available.
