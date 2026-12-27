@@ -619,6 +619,17 @@ Contributions, suggestions, and bug reports are welcome!
 
 For bugs or feature suggestions, please open an issue in the GitHub repository.
 
+## Project Status
+
+**FoodieHub V1** is maintained as a stable baseline.
+
+- Core application built using Java 17, Servlets, JSP, JDBC and MySQL.
+- Maven is used for dependency management and builds.
+- Apache Tomcat 9 is used as the application server.
+- Documentation and testing resources are maintained alongside the source code.
+- Future development and modernization will be carried out separately from the V1 baseline.
+
+
 ## 📄 License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
